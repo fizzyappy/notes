@@ -324,13 +324,13 @@ You know it was never one day when I realised I liked you. It kept hitting me ag
 Your plumpy jaany`},
 {h:13,m:0,time:"1:00 pm",t:"Lunch, on me",w:5,body:`Lunch time!! Khana khaya, sweetie?
 
-This whole year you kept me fed. There were always chocolates in your bag just for me. Naivedyam, momos, golgappe, mozzarella sticks at Chili's... you've kept up with every single craving of mine.
+This whole year there were always chocolates in your bag just for me. You always remember the little things I love, and I notice every single one.
 
 Also. On our paratha date you spilled my lassi. On our first date you spilled the shake. And so many times after that. And still clumsy main hoon?? How is that fair!!
 
 Today it's my turn to feed you. So today maybe a Mysore masala dosa and a Diet Coke from my side 👉👈 Pixel ones, sorry. Maybe we can make it a real date if it pleases you.
 
-Now go to the arcade, there's a game there. Spoiler: you have to feed me. Same as real life hehe
+Now go to the arcade, there's a game there. Spoiler: it's very me hehe
 Your cutiepatoti`},
 {h:18,m:0,time:"6:00 pm",t:"The calm one",w:6,body:`Okay it's evening, let me be a little serious now.
 
@@ -373,7 +373,7 @@ const SLIDES=[
 {k:"ARTS AND CRAFTS",b:"1 CLAY DATE",s:"Cute clay animals: hers. Abstract art: his. I still love yours more.",w:9,wp:"top:54px;left:18px"},
 {k:"TOP SONG",b:"OK JAANU",s:"The title track. On repeat. Obviously.",song:true},
 {k:"YOUR #1 ACTOR",b:"SRK",s:"You learnt Hindi just to watch his movies. That's not a fan, that's a devotee."},
-{k:"YOUR COUPLE TYPE",b:"THE CALM ONE + THE HUNGRY ONE",s:"Rarest combination. Works perfectly.",w:10,wp:"bottom:44px;right:18px"},
+{k:"YOUR COUPLE TYPE",b:"THE CALM ONE + THE CHAOTIC ONE",s:"Rarest combination. Works perfectly.",w:10,wp:"bottom:44px;right:18px"},
 {k:"BIGGEST BOSS DEFEATED",b:"THE PLACEMENT SEMESTER",s:"Still standing. Still together."},
 {k:"FINAL RATING",b:"22/10",s:"Now showing: Year Two."}];
 const SBG=["#2b2050","#3b1f4f","#1f3550","#4a2340","#23443b"];
@@ -386,7 +386,7 @@ const EXH=[
 {f:"clay-date.jpg",t:"The clay date",d:"Campus grass",m:"Clay, patience, and wildly different levels of talent.",n:"Curator's note: the bad ones are his. The curator stands by this statement."},
 {f:"clay-exchange.jpg",t:"The exchange",d:"Same day",m:"Clay animals, traded.",n:"They swapped their creations. Both parties still believe they got the better deal. One of them is right.",w:13},
 {f:"naivedyam.jpg",t:"Naivedyam: a thali",d:"On campus, many, many times, but this one's from the good wala Naivedyam",m:"Three puris, eleven katoris. Naivedyam dates are always cutie cutie dates.",n:"On permanent loan to the arcade, where it became a video game."},
-{f:"chilis.jpg",t:"Portrait of a woman waiting for mozzarella sticks",d:"Chili's, her favourite dates",m:"Glasses, hoops, and an expression of deep, patient hunger.",n:"She says these are her favourite dates because of the mozzarella sticks. She means you. (Also the mozzarella sticks.)"},
+{f:"chilis.jpg",t:"Portrait of a woman on her favourite date",d:"Chili's, her favourite dates",m:"Glasses, hoops, and a very happy face.",n:"She says Chili's dates are her favourite. She means you."},
 {fs:["chilis-food.jpg","chilis-taco.jpg","pasta.jpg","biryani.jpg"],t:"The food archive",d:"Ongoing",m:"All our dates, one plate at a time.",n:"It's really hard to believe, but I love you more than the food you get me on dates. And I look forward to them just coz of youuuuuuuuuuuuuuuuuuu",w:14},
 {f:"anniversary.jpg",t:"Month one",d:"27 October 2025, our one-month anniversary",m:"A teal dress, fairy lights, one mirror, 30 days in.",n:"Placements took our one-year anniversary from us, so this one counts double."},
 {f:"lhc.jpg",t:"LHC",d:"Every free lecture slot",m:"Wooden walls, uncomfortable seats, very comfortable cuddles.",n:"The Lecture Hall Complex. Officially for lectures. The curator declines to comment further."},
@@ -582,7 +582,7 @@ const G=(function(){
   fl.forEach(f=>{c.fillStyle=f.c;c.font='8px "Press Start 2P"';c.fillText(f.s,Math.max(4,Math.min(W-100,f.x-30)),f.y)});
   if(st!=="play"){c.fillStyle="rgba(20,13,38,.82)";c.fillRect(0,130,W,140);
    const O={menu:[{t:"KEEP JAANU FED",z:12,c:"#ffd166"},{t:"catch the food"},{t:"dodge irritation + NO"},{t:"press START"}],
-    intro:boss()?[{t:"FINAL BOSS",z:12,c:"#ff5d73"},{t:"HANGRY JAANU"},{t:"don't argue."},{t:"just feed her."}]:[{t:LV[lvl].n,z:12,c:"#ffd166"},{t:LV[lvl].s},{t:"fill the meter to 100"}],
+    intro:boss()?[{t:"FINAL BOSS",z:12,c:"#ff5d73"},{t:"GRUMPY JAANU"},{t:"don't argue."},{t:"just feed her."}]:[{t:LV[lvl].n,z:12,c:"#ffd166"},{t:LV[lvl].s},{t:"fill the meter to 100"}],
     pause:[{t:"PAUSED",z:12,c:"#ffd166"}],
     clear:[{t:"LEVEL CLEAR!",z:12,c:"#7be0c3"},{t:"Jaanu: fed (for now)"},{t:"press NEXT LEVEL"}],
     lose:boss()?[{t:"SHE WON THIS ROUND",z:10,c:"#ff5d73"},{t:"(she usually does)"},{t:"try again"}]:[{t:"JAANU GOT HANGRY",z:10,c:"#ff5d73"},{t:"you know what that means"},{t:"try again"}],

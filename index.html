@@ -357,7 +357,8 @@ const EXH=[
 {f:"paper-bouquet.jpg",t:"A paper bouquet",d:"Kept ever since",m:"Paper, glue, tiny fringes.",n:"Small enough to fit in one palm. Kept anyway."},
 {f:"bunny.jpg",t:"The twin bunnies",d:"Every single night",m:"Plush, floppy ears, one each.",n:"His lives with him. Hers sleeps with her every night. Soon they'll be in two different cities. They'll manage. So will we.",w:16},
 {f:"cheek-kiss.jpg",p:true,room:"PRIVATE ROOM",t:"Rated U/A",d:"At the movies",m:"One kiss, one extremely pleased boy.",n:"Look at his face. That's the whole exhibit."},
-{f:"green-kiss.jpg",p:true,room:"PRIVATE ROOM",t:"Rated A (for adorable)",d:"Under green lights",m:"One striped sweater, two pairs of glasses, zero shame.",n:"The curator thanks both pairs of glasses for surviving."}];
+{f:"green-kiss.jpg",p:true,room:"PRIVATE ROOM",t:"Rated A (for adorable)",d:"Under green lights",m:"One striped sweater, two pairs of glasses, zero shame.",n:"The curator thanks both pairs of glasses for surviving."},
+{f:"biotech-lawn.jpg",p:true,room:"PRIVATE ROOM",t:"Biotech lawn",d:"Our #1 spot",m:"Blue sky, one little flower, two pairs of glasses.",n:"My most favourite photo of us. Ever."}];
 
 const QUIZ=[
 {q:"Where did it all start?",o:["BHM night","Mech lawn","Naivedyam","CP"],a:0,y:"Correct. One photo. One send button.",n:"Wrong. Penalty: 2 chocolates, payable to Jaanu."},
@@ -481,7 +482,7 @@ function vaultHTML(){return `<h2 class="px c" style="color:var(--pink);font-size
 <p style="margin-top:12px">Item type: soft armour<br>Stats: +100 warmth, +50 cosy<br>Rarity: legendary (only one exists)<br>Instructions: equip daily. Especially in Gurgaon winters.</p></div>
 <div class="box coupon"><div class="px" style="font-size:9px;color:var(--yel)">COUPON · NON-TRANSFERABLE</div><p style="font-size:28px;margin:10px 0">ONE DATE</p><p>Paid for with Jaanu's first salary. Valid in any city. Never expires. Mozzarella sticks may be involved.</p></div>
 <div class="box"><div class="px" style="font-size:9px;color:var(--mint)">THE NEXT MAP</div><canvas id="vmap" width="300" height="170" style="width:100%;margin:12px 0"></canvas><p>Bengaluru and Gurugram. About 1,700 km. I'm scared of it, and I'm not going to pretend I'm not. But we've cleared every level so far. This is just the next map. Player 2 isn't going anywhere.</p></div>
-<div class="box"><div class="px" style="font-size:9px;color:var(--pink)">THE ONE THAT ISN'T IN THE MUSEUM</div><div class="frame" style="margin-top:12px">${imgH("biotech-lawn.jpg",true)}</div><p class="mu c" style="font-size:17px;margin-top:8px">tap to look</p><p style="margin-top:8px">Biotech lawn. My favourite photo of us. Some things go in the vault.</p></div>
+<div class="box"><div class="px" style="font-size:9px;color:var(--pink)">THE MOST IMPORTANT ONE</div><div class="frame" style="margin-top:12px">${imgH("biotech-lawn.jpg",true)}</div><p class="mu c" style="font-size:17px;margin-top:8px">tap to look</p><p style="margin-top:8px">Biotech lawn. My favourite photo of us. It's in the museum too, but it deserved a spot in the vault.</p></div>
 <div class="c"><button class="btn ye" data-go="credits">ROLL CREDITS</button></div>`}
 function drawVmap(){const cv=$("#vmap");if(!cv)return;const x=cv.getContext("2d");x.fillStyle="#140d26";x.fillRect(0,0,300,170);
  for(let i=0;i<30;i++){x.fillStyle="#3b2d6b";x.fillRect((i*37+5)%300,(i*61+9)%170,2,2)}

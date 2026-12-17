@@ -14,6 +14,7 @@ If a photo is .jpeg or .png, rename it to .jpg.
 | naivedyam.jpg | The thali |
 | chilis.jpg | At Chili's |
 | chilis-food.jpg | The Chili's table spread |
+| chilis-taco.jpg | Him holding up a taco at Chili's |
 | pasta.jpg | Mac and cheese with garlic bread |
 | biryani.jpg | The biryani bowl |
 | anniversary.jpg | Teal dress mirror selfie |

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>404 Not Found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1433;--p1:#2b2050;--p2:#3b2d6b;--pink:#ff8fb1;--yel:#ffd166;--mint:#7be0c3;--tx:#fdf3ff;--mu:#b9a9d9;--red:#ff5d73}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+body.g{background:var(--bg);color:var(--tx);font-family:'VT323',monospace;font-size:21px;line-height:1.35}
+button{cursor:pointer}
+.scr{display:none}.scr.on{display:block}
+.wrap{max-width:480px;margin:0 auto;padding:70px 16px 48px;position:relative;min-height:100vh}
+.px{font-family:'Press Start 2P',monospace;line-height:1.7}
+.c{text-align:center}.mu{color:var(--mu)}
+h2.px{font-size:12px;color:var(--yel);margin:4px 0 12px}
+.btn{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5;color:var(--tx);background:var(--p2);border:0;padding:11px 13px;margin:7px 6px;box-shadow:-3px 0 0 var(--tx),3px 0 0 var(--tx),0 -3px 0 var(--tx),0 3px 0 var(--tx)}
+.btn:active{transform:translateY(2px)}
+.btn.pk{background:var(--pink);color:#3a1030}.btn.ye{background:var(--yel);color:#3a2a00}
+.box{background:var(--p1);padding:16px;margin:16px 4px;position:relative;box-shadow:-4px 0 0 var(--p2),4px 0 0 var(--p2),0 -4px 0 var(--p2),0 4px 0 var(--p2)}
+.hop{animation:hop 1s steps(2) infinite}@keyframes hop{50%{transform:translateY(-5px)}}
+.blink{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:.35}}
+canvas{image-rendering:pixelated}
+.err{max-width:540px;margin:0 auto;padding:90px 28px;color:#444}
+.err .big{font-size:72px;color:#222;font-weight:300}
+.err h1{font-size:18px;font-weight:400;color:#222;margin:6px 0}
+.err p{font-size:14px;line-height:1.5}
+.srch{display:flex;gap:6px;margin-top:22px}
+.srch input{flex:1;height:40px;border:1px solid #bbb;border-radius:4px;padding:0 12px;font-size:15px;color:#222;background:#fff}
+.srch button{width:46px;border:1px solid #bbb;border-radius:4px;background:#f2f2f2;font-size:16px;color:#444}
+#msg{font-size:13px;color:#666;margin-top:10px;min-height:18px}
+.err a{color:#1a5fb4;font-size:14px;text-decoration:none;display:inline-block;margin-top:40px}
+.glitch{animation:gl .45s steps(4) 2}
+@keyframes gl{25%{transform:translate(-8px,3px);filter:invert(1)}50%{transform:translate(6px,-4px)}75%{transform:translate(-3px,2px);filter:invert(1) hue-rotate(90deg)}}
+#hud{position:fixed;top:0;left:0;right:0;height:56px;background:#140d26;z-index:20;display:none}
+body.hud #hud{display:block}
+.hin{max-width:480px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.hb{font-family:'Press Start 2P',monospace;font-size:9px;background:none;border:0;color:var(--tx);padding:10px 6px}
+.hb.x{font-size:15px;color:var(--red)}
+.hw{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--yel);display:flex;align-items:center;gap:8px}
+.wri{display:inline-block;width:16px;height:9px;background:#8a4a24;box-shadow:inset 0 0 0 2px var(--yel)}
+#pv{position:fixed;left:8px;bottom:8px;z-index:25;font-family:'Press Start 2P',monospace;font-size:8px;background:var(--red);color:#fff;padding:6px 8px;display:none}
+.wr{position:absolute;width:24px;height:13px;border:0;padding:0;background:#8a4a24;box-shadow:inset 0 0 0 2px var(--yel);z-index:6;animation:sh 2.4s infinite}
+.wr::before,.wr::after{content:'';position:absolute;top:0;border:6.5px solid transparent}
+.wr::before{left:-12px;border-right-color:var(--yel)}
+.wr::after{right:-12px;border-left-color:var(--yel)}
+.wr.inl{position:relative;display:inline-block;margin:10px 18px}
+.wr.got{display:none}
+@keyframes sh{50%{filter:brightness(1.7)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--yel);color:#2a1d00;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.7;padding:12px 14px;z-index:40;display:none}
+#modal{position:fixed;inset:0;background:rgba(10,5,20,.85);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+#modal .box{max-width:420px;width:100%}
+#bootTxt{font-family:'VT323',monospace;font-size:21px;color:var(--mint);white-space:pre-wrap;min-height:300px}
+.cert{display:none;margin-top:16px;border:4px double var(--yel);padding:16px;text-align:center;background:#140d26}
+.cert .big{font-size:40px;color:var(--yel);margin:10px 0}
+#mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px;margin-top:14px;position:relative;background-color:#2d5e35;background-image:linear-gradient(90deg,transparent 48%,#b8935a 48%,#b8935a 52%,transparent 52%),linear-gradient(0deg,transparent 48%,#b8935a 48%,#b8935a 52%,transparent 52%)}
+.tile{background:var(--p1);border:0;color:var(--tx);font-family:'VT323',monospace;font-size:18px;line-height:1.2;padding:14px 6px;box-shadow:-3px 0 0 #140d26,3px 0 0 #140d26,0 -3px 0 #140d26,0 3px 0 #140d26}
+.tile .ic{font-size:30px;display:block}
+.tile .nm{display:block;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--yel);margin:8px 0 4px}
+.tile small{color:var(--mint);font-size:15px}
+.env{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--p1);color:var(--tx);border:0;font-family:'VT323',monospace;font-size:20px;padding:14px;margin:14px 0;box-shadow:-3px 0 0 var(--pink),3px 0 0 var(--pink),0 -3px 0 var(--pink),0 3px 0 var(--pink)}
+.env.lk{box-shadow:-3px 0 0 #5e5478,3px 0 0 #5e5478,0 -3px 0 #5e5478,0 3px 0 #5e5478;color:var(--mu)}
+.env .tm{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--yel)}
+.paper{background:#fff6e5;color:#3a2a1a;padding:20px 18px;font-size:22px;line-height:1.35;margin:10px 4px 18px;box-shadow:-4px 0 0 #e7c9a0,4px 0 0 #e7c9a0,0 -4px 0 #e7c9a0,0 4px 0 #e7c9a0;animation:up .5s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.paper p{margin:0 0 12px;opacity:0;transition:opacity .6s;white-space:pre-line}
+.paper p.sh{opacity:1}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-family:'Press Start 2P',monospace;font-size:8px;padding:6px;transform:rotate(-4deg);margin-bottom:8px}
+.bars{display:flex;gap:3px;margin-bottom:10px}.bars i{flex:1;height:4px;background:#ffffff30}.bars i.f{background:var(--tx)}
+#slide{min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 18px 44px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none}
+#slide .k{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--mint);margin-bottom:18px}
+#slide .b{font-family:'Press Start 2P',monospace;font-size:19px;line-height:1.5;color:var(--yel);margin-bottom:18px;word-break:break-word}
+#slide .s{font-size:23px}
+#slide .n{position:absolute;bottom:8px;left:0;right:0;font-size:15px;color:var(--mu)}
+.frame{background:#5a3b1d;padding:10px;box-shadow:-4px 0 0 #c9963f,4px 0 0 #c9963f,0 -4px 0 #c9963f,0 4px 0 #c9963f;overflow:hidden}
+.frame img{width:100%;display:block;max-height:58vh;object-fit:contain;background:#111}
+.imgs{display:flex;gap:6px}.imgs img{width:33.3%;height:130px;object-fit:cover}
+img.blur{filter:blur(22px);cursor:pointer;transition:filter .4s}img.blur.unb{filter:none}
+.missing{background:#111;color:#999;padding:40px 10px;text-align:center;font-size:18px;flex:1}
+.plac{background:#f4ecd8;color:#2b2118;padding:14px;margin-top:14px;font-size:19px;line-height:1.3;position:relative}
+.plac b{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;display:block;margin-bottom:8px}
+#cv{width:100%;max-width:340px;display:block;margin:0 auto;touch-action:none;box-shadow:-4px 0 0 var(--p2),4px 0 0 var(--p2),0 -4px 0 var(--p2),0 4px 0 var(--p2)}
+.tel{font-family:'Noto Sans Telugu','Nirmala UI',sans-serif}
+.opt{display:block;width:100%;text-align:left;background:var(--p2);color:var(--tx);border:0;font-family:'VT323',monospace;font-size:21px;padding:10px 12px;margin:8px 0}
+.coupon{border:3px dashed var(--yel);background:#2a2140}
+#rollBox{height:78vh;overflow:hidden;position:relative;cursor:pointer}
+#roll{text-align:center;font-size:23px;transform:translateY(78vh)}
+#roll .h{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--yel);margin-top:6px}
+@keyframes roll{from{transform:translateY(78vh)}to{transform:translateY(-100%)}}
+</style>
+</head>
+<body>
+
+<div id="hud"><div class="hin">
+<button class="hb" id="hudBack" data-go="map">◀ MAP</button>
+<span class="hw"><i class="wri"></i><span id="hudW">0/22</span></span>
+<button class="hb" id="hudSnd">♪ OFF</button>
+<button class="hb x" data-panic="1" aria-label="hide">✕</button>
+</div></div>
+<div id="pv">PREVIEW MODE</div>
+
+<section id="s404" class="scr on"><div class="err">
+<div class="big">404</div>
+<h1>Page not found</h1>
+<p>The page you're looking for doesn't exist or has been moved.</p>
+<div class="srch"><input id="q" placeholder="Search this site" autocomplete="off"><button id="go" aria-label="Search">&#9906;</button></div>
+<p id="msg"></p>
+<a href="./">Go to homepage</a>
+</div></section>
+
+<section id="s503" class="scr"><div class="err">
+<div class="big">503</div>
+<h1>Service temporarily unavailable</h1>
+<p>The server is down for scheduled maintenance. Please try again later.</p>
+<p style="margin-top:18px;color:#777;font-size:13px">Estimated time remaining: <span id="cd503" data-done="maintenance complete. go back and search again."></span></p>
+<a href="#" id="b503">Go back</a>
+</div></section>
+
+<section id="boot" class="scr"><div class="wrap" style="padding-top:30px">
+<div id="bootTxt"></div>
+<div id="cert" class="cert">
+<div class="px" style="font-size:8px;color:var(--mu)">CENTRAL BOARD OF BIRTHDAY CERTIFICATION</div>
+<div class="big px">U/A</div>
+<p>Title: LEVEL 22</p><p>Starring: Mokshie, Jaanu and two bunnies</p><p>Certified for: Mokshie only</p><p>Duration: one whole birthday</p><p class="mu">Contains chocolate, puns and feelings</p>
+</div>
+<p class="mu c" style="font-size:16px;margin-top:14px">tap to skip</p>
+</div></section>
+
+<section id="title" class="scr"><div class="wrap c" style="padding-top:40px">
+<button class="hb x" data-panic="1" aria-label="hide" style="position:absolute;top:8px;right:8px">✕</button>
+<canvas id="tcv" width="200" height="90" class="hop" style="width:250px"></canvas>
+<div class="px" style="font-size:30px;color:var(--yel);margin:20px 0 8px">LEVEL 22</div>
+<div class="px" style="font-size:10px;color:var(--pink)">HAPPY 22ND ON THE 22ND, MOKSHIE</div>
+<p class="mu" style="margin:16px 0">A golden birthday only happens once. So does this.</p>
+<button class="btn pk blink" id="tStart">PRESS START</button><br>
+<button class="btn" id="tSnd">SOUND: OFF</button><button class="btn" data-song="1">♪ OUR SONG</button>
+<p class="mu" style="font-size:16px;margin-top:22px">The ✕ hides everything instantly. So does Esc.</p>
+</div></section>
+
+<section id="map" class="scr"><div class="wrap">
+<div class="c"><canvas id="mcv" width="120" height="44" class="hop" style="width:190px"></canvas>
+<div class="px" style="font-size:12px;color:var(--yel);margin-top:8px">CAMPUS · LEVEL 22</div>
+<p class="mu" id="mapInfo" style="font-size:18px;margin-top:6px"></p></div>
+<div id="mapgrid">
+<button class="tile" data-go="letters"><span class="ic">📮</span><span class="nm">RED SQUARE</span>The post office<br><small id="cz-letters"></small></button>
+<button class="tile" data-go="cinema"><span class="ic">🎬</span><span class="nm">MECH LAWN</span>The cinema<br><small id="cz-cinema"></small></button>
+<button class="tile" data-go="museum"><span class="ic">🖼️</span><span class="nm">BIOTECH LAWN</span>Museum of Us<br><small id="cz-museum"></small></button>
+<button class="tile" data-go="arcade"><span class="ic">🕹️</span><span class="nm">NAIVEDYAM</span>The arcade<br><small id="cz-arcade"></small></button>
+<button class="tile" data-go="lhc"><span class="ic">📚</span><span class="nm">LHC</span>Telugu class + exam<br><small id="cz-lhc"></small></button>
+<button class="tile" data-go="vault"><span class="ic" id="vIc">🔒</span><span class="nm">THE VAULT</span><span id="vState">Locked</span></button>
+<button class="wr" data-w="1" style="left:46%;top:49%" aria-label="something shiny"></button>
+<button class="wr" data-w="2" style="right:14px;bottom:-6px" aria-label="something shiny"></button>
+</div>
+<div class="c" style="margin-top:16px"><button class="btn" id="achBtn">★ ACHIEVEMENTS</button><p class="mu" id="achInfo" style="font-size:17px"></p></div>
+</div></section>
+
+<section id="letters" class="scr"><div class="wrap">
+<h2 class="px">📮 RED SQUARE POST OFFICE</h2>
+<p class="mu">I can't be with you today, so I'll keep showing up all day. One letter at a time.</p>
+<div id="letList"></div>
+</div></section>
+
+<section id="letter" class="scr"><div class="wrap">
+<div id="letHead"></div>
+<div id="paper" class="paper"></div>
+<div id="letFoot" class="c"></div>
+<div class="c"><button class="btn" data-go="letters">◀ ALL LETTERS</button></div>
+</div></section>
+
+<section id="cinema" class="scr"><div class="wrap">
+<h2 class="px">🎬 MECH LAWN CINEMA</h2>
+<div class="bars" id="bars"></div>
+<div id="slide"></div>
+</div></section>
+
+<section id="museum" class="scr"><div class="wrap">
+<h2 class="px">🖼️ THE MUSEUM OF US</h2>
+<p class="mu" style="font-size:18px">Biotech lawn wing. Please do not touch the exhibits. Crying at them is allowed.</p>
+<div id="exh" style="margin-top:12px"></div>
+<div class="c" style="margin-top:14px"><button class="btn" id="exPrev">◀ PREV</button><button class="btn" id="exNext">NEXT ▶</button></div>
+</div></section>
+
+<section id="arcade" class="scr"><div class="wrap c">
+<h2 class="px">🕹️ NAIVEDYAM ARCADE</h2>
+<p class="mu" style="font-size:18px">KEEP JAANU FED. Catch the food. Dodge the irritation. Beat the final boss.</p>
+<div style="position:relative;margin-top:10px"><canvas id="cv" width="320" height="420"></canvas><button class="wr" data-w="17" style="left:2px;top:32%" aria-label="something shiny"></button></div>
+<div style="margin-top:12px"><button class="btn" id="gL">◀</button><button class="btn pk" id="gGo">START</button><button class="btn" id="gR">▶</button></div>
+<button class="btn ye" id="gArgue" style="display:none">ARGUE</button>
+<p class="mu" style="font-size:16px">Drag on the screen or use the buttons. Arrow keys on a laptop.</p>
+<div id="gWin" class="box" style="display:none"><div class="px" style="font-size:10px;color:var(--yel)">JAANU: FED. MOOD: RESTORED.</div><p style="margin:12px 0;font-size:25px">“coz tum meri jaanu ho”</p><p class="mu">Exactly like real life. You win every time.</p><button class="wr inl" data-w="19" aria-label="something shiny"></button></div>
+<button class="wr" data-w="18" style="right:14px;bottom:14px" aria-label="something shiny"></button>
+</div></section>
+
+<section id="lhc" class="scr"><div class="wrap">
+<h2 class="px">📚 LHC · ROOM 22</h2>
+<p class="mu" style="font-size:18px">The Lecture Hall Complex. Officially for lectures.</p>
+<div class="box">
+<div class="px" style="font-size:9px;color:var(--mint)">TELUGU CLASS · ATTEMPT #437</div>
+<p style="margin:8px 0">Teacher: Mokshie (gave up). Student: Jaanu (also gave up). Today, for your birthday, she tried one more time.</p>
+<p class="tel" style="font-size:24px;color:var(--yel)">పుట్టినరోజు శుభాకాంక్షలు</p><p class="mu">puttinaroju shubhakankshalu · happy birthday</p>
+<p class="tel" style="font-size:22px;color:var(--pink);margin-top:10px">నేను నిన్ను ప్రేమిస్తున్నాను</p><p class="mu">nenu ninnu premistunnanu · I love you</p>
+<p style="margin-top:12px">Guess how badly she'd say this out loud:</p><div id="rate"></div><p id="rateOut" style="min-height:30px;color:var(--yel);margin-top:6px"></p>
+<button class="wr" data-w="20" style="right:16px;top:12px" aria-label="something shiny"></button>
+</div>
+<div class="box"><div class="px" style="font-size:9px;color:var(--mint)">FINAL EXAM: HOW WELL DO YOU KNOW US</div><div id="quiz" style="margin-top:10px"></div></div>
+<button class="wr" data-w="21" style="left:20px;bottom:16px" aria-label="something shiny"></button>
+</div></section>
+
+<section id="vault" class="scr"><div class="wrap"><div id="vaultIn"></div></div></section>
+
+<section id="credits" class="scr"><div class="wrap">
+<div id="rollBox"><div id="roll"></div></div>
+<div id="post" class="c" style="display:none;padding-top:60px">
+<div class="px mu" style="font-size:9px">POST-CREDITS SCENE</div>
+<div class="px" style="font-size:34px;color:var(--yel);margin:26px 0">05.01</div>
+<p style="font-size:24px">Gift #2. In person.<br>Same bunnies. Same Jaanu.</p>
+<p class="mu" style="margin-top:10px">coming soon in <span id="postCd" data-done="today"></span></p>
+<button class="btn pk" data-go="map" style="margin-top:24px">BACK TO CAMPUS</button>
+</div>
+</div></section>
+
+<div id="toast"></div>
+<div id="modal"><div class="box"><div id="mBody"></div><div class="c"><button class="btn" id="mX">CLOSE</button></div></div></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const T0=new Date(2026,11,22,0,0,0),END=new Date(2026,11,23,0,0,0),GIFT=new Date(2027,0,5,0,0,0);
+const Q=location.search;
+const PREVIEW=/[?&]preview/.test(Q);
+if(/[?&]reset/.test(Q)){try{localStorage.removeItem("lvl22")}catch(e){}}
+const SONG_URL="https://www.youtube.com/results?search_query=ok+jaanu+title+track";
+const isOpen=d=>PREVIEW||Date.now()>=d.getTime();
+let S={w:[],a:[],r:[],seen:[],booted:false};
+try{const x=JSON.parse(localStorage.getItem("lvl22")||"null");if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem("lvl22",JSON.stringify(S))}catch(e){}};
+
+const REASONS=[
+"Kyunki BHM night pe tumne woh photo bheji thi.",
+"Kyunki tum itne darr ke bhi propose kar gaye.",
+"Kyunki tumne hug bhi itni sharafat se maanga tha.",
+"Kyunki CP wala poora date tumne plan kiya tha.",
+"Kyunki tumhare bag mein hamesha meri chocolates hoti hain.",
+"Kyunki tum mujhe kabhi bhookha nahi rehne dete.",
+"Kyunki tum mere saare tantrums sun lete ho.",
+"Kyunki tum kabhi counter nahi karte. Bas sambhal lete ho.",
+"Kyunki tum itne calm ho. Main nahi hoon. Aur phir bhi sab chal jaata hai.",
+"Kyunki har problem ko tum itne responsibly handle karte ho.",
+"Kyunki tumne sirf movies ke liye Hindi seekh li. Dedication.",
+"Kyunki tumne mujhe Telugu sikhane ki koshish ki. Itni patience se.",
+"Kyunki tumhare puns itne bure hain ki ache lagte hain.",
+"Kyunki “coz tum meri jaanu ho” ek complete answer hai.",
+"Kyunki tum har drink gira dete ho aur phir bhi clumsy main kehlaati hoon.",
+"Kyunki tumhare clay animals itne bure the. Aur tumne phir bhi mujhe de diye.",
+"Kyunki humare bunnies same hain.",
+"Kyunki Agra. Bas.",
+"Kyunki LHC. (Aage nahi likh rahi.)",
+"Kyunki tum hamesha late aate ho. Par aate ho.",
+"Kyunki tumhare saath mozzarella sticks aur bhi ache lagte hain.",
+"Kyunki tum meri moksha ho. (Pun tumse hi seekha hai.)"];
+
+const LETTERS=[
+{h:0,m:0,time:"12:00 am",t:"22 on the 22nd",w:3,body:`Happy birthday, Mokshie!!!
+
+Aaj tum 22 ke ho gaye. 22 tarikh ko. Isko golden birthday kehte hain, jab age aur date same hoti hai. Zindagi mein sirf ek baar hota hai. Aur humari kahani bhi 22 se hi shuru hui thi, 22 September. Toh officially, 22 ab humara number hai.
+
+Aaj main tumhare paas nahi hoon. Na call kar sakti hoon, na waise wish kar sakti hoon jaise karna chahti thi. Toh maine socha, agar main tumhare paas nahi aa sakti, toh ek jagah bana deti hoon jahan main poore din tumhare saath rahoon.
+
+Toh welcome. Ye poori duniya tumhari hai. Letters hain jo poore din khulenge, ek museum hai, ek cinema, ek arcade, aur ek class jismein main phir se Telugu mein fail hui hoon. Aur 22 chocolate wrappers chhupe hain, kyunki tumne mujhe itni chocolates di hain ki mere paas sach mein ek collection hai. Har wrapper ke peeche ek reason hai.
+
+Agla letter 9 baje khulega. Tab tak so jao. (I know you won't.)
+
+Happy birthday, baby.
+— tumhari Jaanu`},
+{h:9,m:0,time:"9:00 am",t:"The photo that started it",w:4,body:`Good morning, birthday boy. Late uthe ho na? Obviously.
+
+Kabhi kabhi sochti hoon sab kahan se shuru hua. BHM night, second year. Hum dono ko award mil raha tha, aur jab main stage pe thi, tumne meri photo kheechi aur mujhe bhej di. Bas ek photo. Tumhe shayad pata bhi nahi tha ki usse kitna kuch shuru hone wala hai.
+
+Phir tumne itni koshishein ki. Itne efforts. Aur jab finally bola ki you love me, mujhe aaj bhi yaad hai tum kitne scared the. Aur woh din jab tumne hug maanga tha, itna darr darr ke, itna reluctantly, jaise koi bahut badi cheez maang rahe ho.
+
+Pata hai kya? Mujhe koi ek din yaad nahi jab mujhe realise hua ki main tumhe pasand karti hoon. Woh roz hota raha. Har effort ke saath. It just kept hitting me.
+
+Woh photo museum mein hai. Exhibit number 1. Jaake dekhna.
+— Jaanu`},
+{h:13,m:0,time:"1:00 pm",t:"Lunch, on me",w:5,body:`Lunch time. Khana khaya? Sach bolna.
+
+Poore saal tumne mujhe khilaya hai. Tumhare bag mein hamesha chocolates hoti thi, sirf isliye ki main kabhi bhookhi na rahoon. Aur main hamesha bhookhi hoti hoon, we both know that. Naivedyam, momos, golgappe, Chili's ke mozzarella sticks... meri har bhook ka hisaab tumhare paas hai.
+
+Aur haan. Paratha date pe tumne meri lassi gira di thi. First date pe shake. Aur uske baad bhi kitni baar. Phir bhi clumsy main hoon? Ye kaisa nyaay hai?
+
+Aaj meri baari hai. Toh ye lo: ek extra spicy dosa aur ek cold drink. Pixel wale hain, sorry. Real wale 5 tarikh ke baad, promise.
+
+Ab arcade mein jao. Ek game hai. Spoiler: tumhe mujhe khilana hai. Bilkul real life jaisa.
+— Jaanu (still hungry)`},
+{h:18,m:0,time:"6:00 pm",t:"The calm one",w:6,body:`Shaam ho gayi. Thoda serious hone do mujhe.
+
+Ye saal humare liye easy nahi tha. Hum dono jaante hain. Par tum har baar calm rahe. Jab bhi koi problem aayi, tumne usse sambhala. Quietly, responsibly, bina shor machaye.
+
+Main bahut complain karti hoon. Mujhe jaldi irritation hota hai, main tumhari baat nahi sunti, jo pasand nahi hota usse seedha mana kar deti hoon. Aur tum? Tum kabhi counter nahi karte. Bas sun lete ho, accept kar lete ho, aur phir bhi mere saath rehte ho. Har baar.
+
+Main ye kabhi theek se bol nahi paati, toh yahan likh rahi hoon. I feel so grateful for the kind of love you give me. Main jaanti hoon main uska aadha bhi nahi kar paati. Par main sab dekhti hoon. Har cheez.
+
+Thank you for staying, Mokshie.
+— Jaanu`},
+{h:22,m:22,time:"10:22 pm",t:"Level 22: the next map",w:0,body:`22:22. Aaj ke liye humara number, last time.
+
+Ab woh baat jisse main darti hoon. Kuch hi time mein main Bangalore mein hoongi aur tum Gurgaon mein. Lagbhag 1,700 km. Sach bolun toh mujhe bahut darr lagta hai.
+
+Par ek cheez yaad aayi. Humara gaana, OK Jaanu wala. Us film mein bhi dono apne sapno ke liye alag jagah jaane wale the. Aur pata hai hero kya karta tha? Video games banata tha. Aur dekho, aaj main tumhare liye ek video game bana ke baithi hoon. Shayad hum bhi thode filmy hain.
+
+Toh ye mera promise hai: distance bas ek naya level hai. Har game mein mushkil levels aate hain. Aur humne saath mein har level clear kiya hai. Ek scared proposal. Agra wali secret trip. Ek mushkil saal. Ye bhi kar lenge.
+
+Vault ab khul sakta hai, agar tumne saare 22 wrappers dhoond liye hain. Jao.
+
+Main tumse bahut pyaar karti hoon. Coz tum mere Mokshie ho.
+— tumhari Jaanu`}];
+
+const SLIDES=[
+{k:"MOKSHIE & JAANU",b:"YEAR ONE, WRAPPED",s:"Your year in us. Tap to begin."},
+{k:"TOTAL RUNTIME",b:"456 DAYS",s:"From 22.09.2025 to today. Longer than any movie you've made me watch. Barely."},
+{k:"GENRE",b:"ROMCOM",s:"Sub-genre: secret mission. Certified U/A, for Mokshie only."},
+{k:"DIALOGUE OF THE YEAR",b:"“COZ TUM MERI JAANU HO”",s:"Used every single time she asked why. Never changed. Never failed.",w:7,wp:"top:14px;right:16px"},
+{k:"TOP LOCATIONS",b:"#1 LHC",s:"#2 Biotech lawn · #3 Red Square · #4 Mech lawn. We don't talk about #1."},
+{k:"OFFICIAL FOOD PARTNERS",b:"NAIVEDYAM, MOMOS, GOLGAPPE",s:"Plus Chili's mozzarella sticks. Chocolates supplied from one bag: classified (a lot)."},
+{k:"DRINKS SPILLED BY MOKSHIE",b:"1 LASSI, 1 SHAKE, + MANY MORE",s:"Officially recognised clumsy one: still Jaanu. Investigation ongoing.",w:8,wp:"bottom:44px;left:18px"},
+{k:"SECRET MISSIONS",b:"1: AGRA",s:"Agents: 2, plus 2 loyal friends. Parents informed: 0."},
+{k:"INTERVAL",b:"GO GET A COLD DRINK",s:"You know you want one. Try not to spill it."},
+{k:"ARTS AND CRAFTS",b:"1 CLAY DATE",s:"Cute clay animals: hers. Abstract art: his. Swapped anyway.",w:9,wp:"top:54px;left:18px"},
+{k:"TOP SONG",b:"OK JAANU",s:"The title track. On repeat. Obviously.",song:true},
+{k:"YOUR #1 ACTOR",b:"SRK",s:"Your #1 person: wears glasses, always hungry, built you this."},
+{k:"YOUR COUPLE TYPE",b:"THE CALM ONE + THE HUNGRY ONE",s:"Rarest combination. Works perfectly.",w:10,wp:"bottom:44px;right:18px"},
+{k:"BIGGEST BOSS DEFEATED",b:"A TOUGH YEAR",s:"Still standing. Still together."},
+{k:"FINAL RATING",b:"22/10",s:"Now showing: Year Two."}];
+const SBG=["#2b2050","#3b1f4f","#1f3550","#4a2340","#23443b"];
+
+const EXH=[
+{f:"bhm.jpg",t:"The photograph that started it all",d:"BHM night, second year",m:"One phone camera, stage lights, a trophy, and a boy in the audience who decided to press send.",n:"Historians agree: if he hadn't sent this photo, this museum would not exist. Neither would the curator's chocolate wrapper collection.",w:11},
+{f:"movie-night.jpg",t:"Movie night, green table",d:"December 2025, exactly one year ago",m:"One laptop, one packet of chatpata corn, two people pretending to concentrate on the film.",n:"The film was fine. The company was better."},
+{f:"paratha.jpg",t:"The lassi incident",d:"A paratha date",m:"Two parathas, two kulhads of lassi, one of which did not survive.",n:"Suspect: Mokshie. Prior offences: one shake, first date. Further offences: too many to list. Officially recognised clumsy one: somehow, still the curator."},
+{f:"agra.jpg",t:"Classified expedition: Agra",d:"A trip that never officially happened",m:"Two friends, one secret, zero parents informed.",n:"The monument behind them was built for love. Theirs came with better snacks and a much better cover story.",w:12},
+{f:"clay-date.jpg",t:"The clay date",d:"Campus grass",m:"Clay, patience, and wildly different levels of talent.",n:"Curator's note: the bad ones are his. The curator stands by this statement."},
+{f:"clay-exchange.jpg",t:"The exchange",d:"Same day",m:"Clay animals, traded.",n:"They swapped their creations. Both parties still believe they got the better deal. One of them is right.",w:13},
+{f:"naivedyam.jpg",t:"Naivedyam: a thali",d:"On campus, many, many times",m:"Three puris, eleven katoris, one very hungry Jaanu.",n:"On permanent loan to the arcade, where it became a video game."},
+{f:"chilis.jpg",t:"Portrait of a woman waiting for mozzarella sticks",d:"Chili's, her favourite dates",m:"Glasses, hoops, and an expression of deep, patient hunger.",n:"She says these are her favourite dates because of the mozzarella sticks. She means you. (Also the mozzarella sticks.)"},
+{fs:["chilis-food.jpg","pasta.jpg","biryani.jpg"],t:"The food archive",d:"Ongoing",m:"Everything she ate while he watched, happily.",n:"A partial record. The full archive would need a building of its own.",w:14},
+{f:"anniversary.jpg",t:"Year one",d:"22 September 2026, our first anniversary",m:"A teal dress, fairy lights, one mirror, 365 days.",n:"Proof that the 22nd is our day."},
+{f:"lhc.jpg",t:"LHC",d:"Every free lecture slot",m:"Wooden walls, uncomfortable seats, very comfortable cuddles.",n:"The Lecture Hall Complex. Officially for lectures. The curator declines to comment further."},
+{f:"mirror-selfie.jpg",t:"Mirror selfie, aisle 4",d:"A shopping trip",m:"One phone, two people, zero things bought (probably).",n:"Shopping was the excuse. It's always an excuse.",w:15},
+{f:"mokshie-candid.jpg",t:"Subject, unaware",d:"Dinner somewhere cosy",m:"Messy hair, one phone, one curator taking photos instead of eating.",n:"The curator rarely chooses photos over food. This is how you know it mattered."},
+{f:"paper-bouquet.jpg",t:"A paper bouquet",d:"Kept ever since",m:"Paper, glue, tiny fringes.",n:"Small enough to fit in one palm. Kept anyway."},
+{f:"bunny.jpg",t:"The twin bunnies",d:"Every single night",m:"Plush, floppy ears, one each.",n:"His lives with him. Hers sleeps with her every night. Soon they'll be in two different cities. They'll manage. So will we.",w:16},
+{f:"cheek-kiss.jpg",p:true,room:"PRIVATE ROOM",t:"Rated U/A",d:"At the movies",m:"One kiss, one extremely pleased boy.",n:"Look at his face. That's the whole exhibit."},
+{f:"green-kiss.jpg",p:true,room:"PRIVATE ROOM",t:"Rated A (for adorable)",d:"Under green lights",m:"One striped sweater, two pairs of glasses, zero shame.",n:"The curator thanks both pairs of glasses for surviving."}];
+
+const QUIZ=[
+{q:"Where did it all start?",o:["BHM night","Mech lawn","Naivedyam","CP"],a:0,y:"Correct. One photo. One send button.",n:"Wrong. Penalty: 2 chocolates, payable to Jaanu."},
+{q:"Who spilled the lassi on the paratha date?",o:["Mokshie","Jaanu","The lassi spilled itself","Gravity"],a:0,y:"Correct. And the shake on the first date. Clumsy one? Somehow still her.",n:"Nice try. It was you. It's always you."},
+{q:"When is our anniversary?",o:["22 September","22 December","14 February","5 January"],a:0,y:"Correct. Everything good happens on a 22nd.",n:"Penalty: 5 chocolates and one apology dosa."},
+{q:"Jaanu's #1 reason to go to Chili's?",o:["Mozzarella sticks","You","The ambience","The water"],a:0,y:"Correct. You're #2. Relax.",n:"Sweet, but no. Mozzarella sticks. Always."},
+{q:"Whose clay animals were the bad ones?",o:["Mokshie's","Jaanu's","Both equally","They were all perfect"],a:0,y:"Correct. We call it abstract art.",n:"Diplomatic. Also wrong. They were yours."},
+{q:"Why do you love her?",o:["Coz tum meri jaanu ho","Because she's always right","Because she's always hungry","No comment"],a:0,y:"The only correct answer. Ever.",n:"Wrong. You literally say the answer every time."}];
+
+const BOOT=["MOKSHIE_OS v22.12","(c) Jaanu Industries, since 22.09.2025","","checking birthday ......... 22.12 ✓","checking age .............. 22 ✓","golden birthday ........... CONFIRMED","loading 456 days of us .... OK","loading chocolates ........ OK (bag full)","loading inside jokes ...... OK","loading 1 jaanu ........... OK","spilling 1 lassi .......... OK (as usual)","","ALL SYSTEMS: IN LOVE"];
+
+const CREDITS=["LEVEL 22","","a Jaanu production","","DIRECTED BY","Jaanu","","WRITTEN BY","Jaanu, at 2 am, many times","","STARRING","Mokshie as himself","Jaanu as the hungry one","Two bunnies as themselves","","CHOCOLATE SUPPLY","Mokshie's bag","","DRINKS SPILLED BY","Mokshie","","OFFICIAL CLUMSY ONE","Jaanu (somehow)","","CLAY ANIMALS (GOOD)","Jaanu","CLAY ANIMALS (ABSTRACT)","Mokshie","","FILMED ON LOCATION","Red Square · Mech lawn · Biotech lawn","LHC · Naivedyam · CP · Agra · Chili's","","SPECIAL THANKS","Two friends who kept a secret","Every chocolate wrapper","Every 22nd","","No lassis were harmed","(that's a lie)","","","","Log poori zindagi moksha dhoondte reh jaate hain.","","Mujhe mera BHM night pe mil gaya.","","","Happy birthday, Mokshie.","— tumhari Jaanu"];
+
+const ACH={boot:"Player 2 has entered the game",w1:"First wrapper found",w22:"All 22 wrappers. Chocolate detective.",letters:"Read every letter",wrapped:"Survived Us Wrapped",museum:"Saw every exhibit",fed:"Kept Jaanu fed",telugu:"Passed Telugu class (the teacher didn't)",quiz:"Sat the us exam",vault:"Opened the vault"};
+const ZONES={map:[1,2],letters:[3,4,5,6],cinema:[7,8,9,10],museum:[11,12,13,14,15,16],arcade:[17,18,19],lhc:[20,21,22]};
+const ZN={map:"the campus map",letters:"your letters",cinema:"the cinema",museum:"the museum",arcade:"the arcade",lhc:"LHC"};
+const EGGS={"2209":"No results for \"2209\". Although, something good did start that day.","143":"No results for \"143\". Noted, though.","jaanu":"No results for \"jaanu\". Did you mean: coz tum meri jaanu ho?","moksha":"404: moksha not found. People search for it their whole lives. Someone already found theirs.","mokshie":"No results. Try your birthday."};
+const CODES=["2212","22122004","22.12","22/12","22-12","2212204"];
+
+const BUN=["..ww....ww..","..wp....pw..","..wp....pw..","..wp....pw..","..ww....ww..",".wwwwwwwwww.",".wwkwwwwkww.",".wwwwppwwww.",".wwwwwwwwww.","..wwwwwwww..",".wwwwwwwwww.",".wwwwwwwwww.","..www..www..","..ww....ww.."];
+function drawBunny(c,x,y,s,o){o=o||{};const col={w:o.angry?"#ff9aa8":"#e6dccf",p:"#ff8fb1",k:"#2a1d3a"};
+ BUN.forEach((r,j)=>{[...r].forEach((ch,i)=>{if(ch===".")return;c.fillStyle=col[ch];c.fillRect(x+i*s,y+j*s,s,s)})});
+ if(o.angry){c.fillStyle="#2a1d3a";c.fillRect(x+2*s,y+5*s,2*s,Math.max(1,s/2));c.fillRect(x+8*s,y+5*s,2*s,Math.max(1,s/2));c.fillStyle="#ff5d73";c.font='10px "Press Start 2P"';c.fillText("!!",x+13*s,y+4*s)}
+ if(o.bow){c.fillStyle="#ff5d73";c.fillRect(x+8*s,y+4*s,2*s,s);c.fillRect(x+7*s,y+3*s,s,s);c.fillRect(x+10*s,y+3*s,s,s)}
+ if(o.bag){c.fillStyle="#7b5cd6";c.fillRect(x+9*s,y+9*s,3*s,3*s)}}
+const HEART=[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."];
+function drawHeart(c,x,y,s){c.fillStyle="#ff5d73";HEART.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="r")c.fillRect(x+i*s,y+j*s,s,s)}))}
+
+const lt=l=>new Date(2026,11,22,l.h,l.m,0);
+const lkey=()=>LETTERS.map(l=>isOpen(lt(l))?1:0).join("");
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=s%60,p=n=>String(n).padStart(2,"0");return (d?d+"d ":"")+p(h)+"h "+p(mi)+"m "+p(se)+"s"}
+function wrH(id,cls,st){return `<button class="wr ${cls||""}${S.w.includes(id)?" got":""}" data-w="${id}" ${st?`style="${st}"`:""} aria-label="something shiny"></button>`}
+function imgH(f,priv){return `<img src="images/${f}" alt="" loading="lazy" class="${priv?"blur":""}" onerror="this.outerHTML='<div class=missing>add photo: images/${f}</div>'">`}
+
+let tq=[],tb=false;
+function toast(t){tq.push(t);if(!tb)nt()}
+function nt(){const t=tq.shift();const el=$("#toast");if(!t){tb=false;return}tb=true;el.textContent=t;el.style.display="block";setTimeout(()=>{el.style.display="none";setTimeout(nt,250)},2800)}
+function modal(h){$("#mBody").innerHTML=h;$("#modal").style.display="flex"}
+function hideModal(){$("#modal").style.display="none"}
+function ach(k){if(S.a.includes(k))return;S.a.push(k);save();toast("★ ACHIEVEMENT: "+ACH[k]);tone(784,.1);tone(1047,.16,"square",.04,.1)}
+function refreshWr(){document.querySelectorAll(".wr").forEach(b=>b.classList.toggle("got",S.w.includes(+b.dataset.w)));$("#hudW").textContent=S.w.length+"/22"}
+function collect(id){if(S.w.includes(id))return;S.w.push(id);save();refreshWr();good();const n=S.w.length;
+ modal(`<div class="px c" style="font-size:10px;color:var(--yel)">WRAPPER ${n}/22 FOUND</div><div class="c" style="font-size:42px;margin:10px 0">🍫</div><p class="c mu">reason #${n} why I love you</p><p class="c" style="font-size:25px;margin:12px 0">${REASONS[n-1]}</p>`);
+ if(n===1)ach("w1");if(n===22)ach("w22")}
+
+let AC=null,soundOn=false,musT=0,step=0;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,type,v,t0){if(!soundOn)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||"square";o.frequency.value=f;const t=a.currentTime+(t0||0);g.gain.setValueAtTime(v||.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+const NT={G4:392,A4:440,C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,C6:1046.5};
+const MEL=["E5","G5","A5","G5","E5","D5","C5","D5","E5","G5","A5","C6","A5","G5","E5","-","D5","E5","G5","E5","D5","C5","A4","C5","D5","E5","D5","C5","A4","G4","C5","-"];
+const BASS=[130.81,110,87.31,98];
+function music(on){clearInterval(musT);if(!on||!soundOn)return;step=0;musT=setInterval(()=>{const n=MEL[step%MEL.length];if(n!=="-")tone(NT[n],.16,"triangle",.035);if(step%8===0)tone(BASS[Math.floor(step/8)%4],.5,"square",.018);step++},190)}
+function setSound(v){soundOn=v;$("#hudSnd").textContent=v?"♪ ON":"♪ OFF";$("#tSnd").textContent="SOUND: "+(v?"ON":"OFF");if(v)ac();music(v)}
+function good(){tone(660,.07);tone(990,.09,"square",.04,.07)}
+function bad(){tone(160,.18,"sawtooth",.04)}
+
+const R={};let cur="s404";
+function show(id){if(cur==="arcade"&&id!=="arcade")G.stop();document.querySelectorAll(".scr").forEach(e=>e.classList.remove("on"));$("#"+id).classList.add("on");cur=id;
+ const game=id!=="s404"&&id!=="s503";document.body.classList.toggle("g",game);document.body.classList.toggle("hud",game&&id!=="boot"&&id!=="title");
+ $("#hudBack").style.visibility=id==="map"?"hidden":"visible";window.scrollTo(0,0);if(R[id])R[id]()}
+function panic(){setSound(false);hideModal();show("s404");$("#q").value="";$("#msg").textContent=""}
+
+function search(){const raw=$("#q").value.trim(),v=raw.toLowerCase(),m=$("#msg");if(!v){m.textContent="Type something to search.";return}
+ if(CODES.includes(v)){m.textContent="";if(!isOpen(T0)){show("s503");return}const s=$("#s404");s.classList.add("glitch");setTimeout(()=>{s.classList.remove("glitch");if(S.booted)show("map");else boot()},900);return}
+ m.textContent=EGGS[v]||('No results for "'+raw+'".')}
+
+let bootT=0;
+function boot(){show("boot");$("#cert").style.display="none";const pre=$("#bootTxt");pre.textContent="";let i=0;clearTimeout(bootT);
+ (function nx(){if(cur!=="boot")return;if(i<BOOT.length){pre.textContent+=BOOT[i++]+"\n";bootT=setTimeout(nx,380)}else{bootT=setTimeout(()=>{if(cur!=="boot")return;$("#cert").style.display="block";bootT=setTimeout(()=>{if(cur==="boot")show("title")},4200)},500)}})()}
+
+R.title=()=>{const t=$("#tcv").getContext("2d");t.clearRect(0,0,200,90);drawBunny(t,36,24,3,{});drawHeart(t,90,46,3);drawBunny(t,128,24,3,{bow:true})};
+
+let lk="";
+R.map=()=>{lk=lkey();const nx=LETTERS.find(l=>!isOpen(lt(l)));
+ $("#mapInfo").innerHTML=nx?`next letter opens in <span data-cd="${lt(nx).getTime()}" data-done="now">${fmt(lt(nx)-Date.now())}</span>`:"all your letters are open. go read them.";
+ Object.keys(ZONES).forEach(k=>{const el=$("#cz-"+k);if(el){const f=ZONES[k].filter(i=>S.w.includes(i)).length;el.textContent="wrappers "+f+"/"+ZONES[k].length}});
+ const o=vaultOpen();$("#vIc").textContent=o?"🔓":"🔒";$("#vState").textContent=o?"Open":"Locked: needs 2 keys";
+ $("#achInfo").textContent="achievements "+S.a.length+"/"+Object.keys(ACH).length;
+ const m=$("#mcv").getContext("2d");m.clearRect(0,0,120,44);drawBunny(m,14,8,2,{});drawHeart(m,49,18,2);drawBunny(m,82,8,2,{bow:true});refreshWr()};
+
+R.letters=()=>{lk=lkey();const late=!PREVIEW&&Date.now()>=END.getTime();
+ $("#letList").innerHTML=LETTERS.map((l,i)=>{const o=isOpen(lt(l));return `<button class="env ${o?"":"lk"}" data-l="${i}"><span><span class="tm">${l.time}</span><br>${l.t}</span><span>${o?(S.r.includes(i)?"✓ read":"✉ open"):`🔒 <span data-cd="${lt(l).getTime()}" data-done="ready">${fmt(lt(l)-Date.now())}</span>`}</span></button>`}).join("")+(late?`<p class="mu c" style="margin-top:10px">You're opening these after your birthday. Every letter is open now, each stamped with the time it was meant for.</p>`:"")};
+
+let letT=0;
+function openLetter(i){const l=LETTERS[i];show("letter");const late=!PREVIEW&&Date.now()>=END.getTime();
+ $("#letHead").innerHTML=`<div class="px" style="font-size:8px;color:var(--mint)">LETTER ${i+1}/5 · ${l.time}</div><h2 class="px" style="margin-top:8px">${l.t}</h2>`+(late?`<div class="stamp">MEANT FOR ${l.time.toUpperCase()}, 22 DEC</div>`:"");
+ const paper=$("#paper");paper.innerHTML="";l.body.split("\n\n").forEach(t=>{const p=document.createElement("p");p.textContent=t;paper.appendChild(p)});
+ if(l.w)paper.insertAdjacentHTML("beforeend",`<div style="text-align:right">${wrH(l.w,"inl")}</div>`);
+ let foot="";
+ if(i===2)foot=`<div class="box" style="text-align:left"><div class="px" style="font-size:9px;color:var(--yel)">ITEMS RECEIVED</div><p style="margin-top:8px">1x Dosa (extra spicy, made with love, zero calories)</p><p>1x Cold drink (spill-proof edition)</p></div>`;
+ if(i===4)foot=`<button class="btn pk" data-go="vault">GO TO THE VAULT</button>`;
+ $("#letFoot").innerHTML=foot;refreshWr();
+ const ps=[...paper.querySelectorAll("p")];let k=1;clearInterval(letT);if(ps.length)ps[0].classList.add("sh");
+ letT=setInterval(()=>{if(k<ps.length)ps[k++].classList.add("sh");else clearInterval(letT)},900);
+ paper.onclick=()=>{ps.forEach(p=>p.classList.add("sh"));clearInterval(letT)};
+ if(!S.r.includes(i)){S.r.push(i);save()}if(S.r.length===5)ach("letters")}
+
+let si=0;
+R.cinema=()=>{si=0;rs()};
+function rs(){const s=SLIDES[si];$("#bars").innerHTML=SLIDES.map((_,i)=>`<i class="${i<=si?"f":""}"></i>`).join("");
+ const sl=$("#slide");sl.style.background=SBG[si%SBG.length];
+ sl.innerHTML=`<div class="k">${s.k}</div><div class="b">${s.b}</div><div class="s">${s.s||""}</div>`+(s.song?`<button class="btn pk" data-song="1" style="margin-top:18px">▶ PLAY OUR SONG</button>`:"")+(s.w?wrH(s.w,"",s.wp):"")+(si===SLIDES.length-1?`<button class="btn ye" data-go="map" style="margin-top:20px">BACK TO CAMPUS</button>`:"")+`<div class="n">${si+1}/${SLIDES.length} · tap right for next, left for back</div>`;
+ refreshWr();if(si===SLIDES.length-1)ach("wrapped")}
+
+let ei=0;
+R.museum=()=>re();
+function re(){const x=EXH[ei];if(!S.seen.includes(ei)){S.seen.push(ei);save()}if(S.seen.length>=EXH.length)ach("museum");
+ $("#exh").innerHTML=`<div class="px mu" style="font-size:8px;margin-bottom:10px">${x.room||"MAIN HALL"} · EXHIBIT ${ei+1}/${EXH.length}</div><div class="frame">${x.fs?`<div class="imgs">${x.fs.map(f=>imgH(f)).join("")}</div>`:imgH(x.f,x.p)}</div>${x.p?`<p class="mu c" style="font-size:17px;margin-top:8px">private room: tap the photo to look</p>`:""}<div class="plac"><b>${x.t}</b><div><i>${x.d}</i></div><div style="margin:6px 0">Medium: ${x.m}</div><div>${x.n}</div>${x.w?wrH(x.w,"","right:18px;bottom:-7px"):""}</div>`;refreshWr()}
+
+let qi=0,qs=0,qlock=false;
+R.lhc=()=>{qi=0;qs=0;rq()};
+function rq(){const box=$("#quiz");qlock=false;
+ if(qi>=QUIZ.length){box.innerHTML=`<div class="px c" style="font-size:10px;color:var(--yel)">RESULT: ${qs}/${QUIZ.length}</div><p class="c" style="margin:10px 0">${qs===QUIZ.length?"Full marks. Obviously. You know us.":"Pending penalty chocolates are due on 05.01."}</p><div class="c">${wrH(22,"inl")}</div><div class="c"><button class="btn" id="qAgain">TAKE IT AGAIN</button></div>`;refreshWr();ach("quiz");return}
+ const x=QUIZ[qi];box.innerHTML=`<div class="px mu" style="font-size:8px">QUESTION ${qi+1}/${QUIZ.length}</div><p style="margin:10px 0;font-size:23px">${x.q}</p>`+x.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join("")+`<p id="qf" style="min-height:54px;margin-top:10px;color:var(--yel)"></p>`}
+
+let vskip=false;
+const vaultOpen=()=>S.w.length>=22&&S.r.includes(4);
+function vaultHTML(){return `<h2 class="px c" style="color:var(--pink);font-size:14px;margin-top:6px">VAULT OPEN</h2>
+<div class="box"><div class="px" style="font-size:8px;color:var(--red)">CLASSIFIED · FILE 22-B</div><h2 class="px" style="margin-top:10px">GIFT #2</h2>
+<p>Status: hidden in Jaanu's room.<br>Delivery: 05.01, in person, by hand.<br>Arrives in: <span id="giftCd" data-done="today. come find me."></span></p>
+<p style="margin-top:12px">Item type: soft armour<br>Stats: +100 warmth, +50 cosy<br>Rarity: legendary (only one exists)<br>Instructions: equip daily. Especially in Gurgaon winters.</p></div>
+<div class="box coupon"><div class="px" style="font-size:9px;color:var(--yel)">COUPON · NON-TRANSFERABLE</div><p style="font-size:28px;margin:10px 0">ONE DATE</p><p>Paid for with Jaanu's first salary. Valid in any city. Never expires. Mozzarella sticks may be involved.</p></div>
+<div class="box"><div class="px" style="font-size:9px;color:var(--mint)">THE NEXT MAP</div><canvas id="vmap" width="300" height="170" style="width:100%;margin:12px 0"></canvas><p>Bengaluru and Gurugram. About 1,700 km. I'm scared of it, and I'm not going to pretend I'm not. But we've cleared every level so far. This is just the next map. Player 2 isn't going anywhere.</p></div>
+<div class="box"><div class="px" style="font-size:9px;color:var(--pink)">THE ONE THAT ISN'T IN THE MUSEUM</div><div class="frame" style="margin-top:12px">${imgH("biotech-lawn.jpg",true)}</div><p class="mu c" style="font-size:17px;margin-top:8px">tap to look</p><p style="margin-top:8px">Biotech lawn. My favourite photo of us. Some things go in the vault.</p></div>
+<div class="c"><button class="btn ye" data-go="credits">ROLL CREDITS</button></div>`}
+function drawVmap(){const cv=$("#vmap");if(!cv)return;const x=cv.getContext("2d");x.fillStyle="#140d26";x.fillRect(0,0,300,170);
+ for(let i=0;i<30;i++){x.fillStyle="#3b2d6b";x.fillRect((i*37+5)%300,(i*61+9)%170,2,2)}
+ const A={x:150,y:34},B={x:170,y:140};x.strokeStyle="#ff8fb1";x.lineWidth=2;x.setLineDash([6,6]);x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke();x.setLineDash([]);
+ x.fillStyle="#ffd166";x.fillRect(A.x-3,A.y-3,6,6);x.fillRect(B.x-3,B.y-3,6,6);
+ drawBunny(x,A.x+12,A.y-22,2,{});drawBunny(x,B.x+12,B.y-26,2,{bow:true});
+ x.fillStyle="#fdf3ff";x.font='8px "Press Start 2P"';x.fillText("GURUGRAM",A.x-80,A.y+4);x.fillText("BENGALURU",B.x-90,B.y+4);
+ x.fillStyle="#ffd166";x.fillText("~1,700 KM",176,92);drawHeart(x,153,80,2)}
+R.vault=()=>{const v=$("#vaultIn");
+ if(!vaultOpen()&&!vskip){const miss=Object.keys(ZONES).filter(k=>ZONES[k].some(i=>!S.w.includes(i)));
+  v.innerHTML=`<div class="c" style="font-size:56px;margin-top:10px">🔒</div><h2 class="px c">THE VAULT</h2><p class="c mu">It needs two keys.</p><div class="box"><p>${S.w.length>=22?"✓":"☐"} Find all 22 chocolate wrappers (${S.w.length}/22)</p>${miss.length?`<p class="mu" style="font-size:18px;margin:4px 0 12px">still hiding in: ${miss.map(k=>ZN[k]).join(", ")}</p>`:""}<p>${S.r.includes(4)?"✓":"☐"} Read the 22:22 letter</p></div>`+(PREVIEW?`<div class="c"><button class="btn" id="vSkip">PREVIEW: SKIP LOCK</button></div>`:"");
+  const sk=$("#vSkip");if(sk)sk.onclick=()=>{vskip=true;R.vault()};return}
+ if(vaultOpen())ach("vault");
+ v.innerHTML=vaultHTML();const g=$("#giftCd");g.dataset.cd=GIFT.getTime();g.textContent=fmt(GIFT-Date.now());drawVmap();refreshWr()};
+
+R.credits=()=>{const r=$("#roll");r.innerHTML=CREDITS.map(l=>l===""?"<div>&nbsp;</div>":(/^[A-Z0-9 ()]+$/.test(l)&&l.length>3?`<div class="h">${l}</div>`:`<div>${l}</div>`)).join("");
+ $("#rollBox").style.display="block";$("#post").style.display="none";r.style.animation="none";void r.offsetWidth;r.style.animation="roll 50s linear forwards"};
+function post(){if(cur!=="credits")return;$("#rollBox").style.display="none";$("#post").style.display="block";const p=$("#postCd");p.dataset.cd=GIFT.getTime();p.textContent=fmt(GIFT-Date.now())}
+
+const G=(function(){
+ const cv=$("#cv"),c=cv.getContext("2d"),W=320,H=420,PY=H-50;
+ const LV=[{n:"LEVEL 1",s:"NAIVEDYAM RUSH",ev:800,sp:120,bad:.18},{n:"LEVEL 2",s:"GOLGAPPE ON THE LAWN",ev:620,sp:150,bad:.26},{n:"LEVEL 3",s:"EXAM WEEK",ev:500,sp:180,bad:.34}];
+ const GOOD=["choc","momo","gol","moz"],BADI=["bolt","no","clock"];
+ const LBL={choc:"+choco",momo:"+momo",gol:"+golgappa",moz:"+moz stick"};
+ let st="menu",raf=0,last=0,items=[],px=160,slow=0,meter=50,lvl=0,spawn=0,mood=100,lives=3,bx=160,bdir=1,intro=0,fl=[];
+ const keys={L:false,R:false};
+ const boss=()=>lvl===3;
+ function R2(col,x,y,w,h){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function setSt(s){st=s;$("#gGo").textContent={menu:"START",intro:"...",play:"PAUSE",pause:"RESUME",clear:"NEXT LEVEL",lose:"TRY AGAIN",win:"PLAY AGAIN"}[s];$("#gArgue").style.display=(boss()&&s==="play")?"inline-block":"none";if(s==="win"){$("#gWin").style.display="block";refreshWr();ach("fed")}}
+ function start(l){lvl=l;items=[];meter=50;mood=100;lives=3;px=160;slow=0;spawn=600;bx=160;bdir=1;fl=[];intro=1.8;setSt("intro")}
+ function say(s,x,col){fl.push({s:s,x:x,y:PY-14,t:1.1,c:col||"#ffd166"})}
+ function hit(it){
+  if(boss()){if(it.t==="no"){lives--;mood=Math.min(100,mood+8);say("NO.",it.x,"#ff5d73");bad();if(lives<=0)setSt("lose")}else{mood-=12;say(it.t==="moz"?"+moz stick":"+choco",it.x);good();if(mood<=0){mood=0;setSt("win")}}}
+  else{if(GOOD.includes(it.t)){meter=Math.min(100,meter+9);say(LBL[it.t],it.x);good()}else if(it.t==="clock"){slow=2;say("late again!",it.x,"#7be0c3");bad()}else{meter-=it.t==="bolt"?14:11;say(it.t==="bolt"?"irritated!":"NO.",it.x,"#ff5d73");bad()}}}
+ function update(dt){
+  fl.forEach(f=>{f.t-=dt;f.y-=28*dt});fl=fl.filter(f=>f.t>0);
+  if(st==="intro"){intro-=dt;if(intro<=0)setSt("play");return}
+  if(st!=="play")return;
+  slow=Math.max(0,slow-dt);const sp=slow>0?95:210;
+  if(keys.L)px-=sp*dt;if(keys.R)px+=sp*dt;px=Math.max(16,Math.min(W-16,px));
+  spawn-=dt*1000;
+  if(spawn<=0){if(boss()){spawn=620;if(Math.random()<.45)items.push({x:bx,y:95,vy:175,t:"no"});else items.push({x:20+Math.random()*(W-40),y:-10,vy:150,t:Math.random()<.7?"choc":"moz"})}
+   else{const L=LV[lvl];spawn=L.ev;const arr=Math.random()<L.bad?BADI:GOOD;items.push({x:20+Math.random()*(W-40),y:-10,vy:L.sp*(.8+Math.random()*.4),t:arr[Math.floor(Math.random()*arr.length)]})}}
+  if(boss()){bx+=bdir*70*dt;if(bx<40){bx=40;bdir=1}if(bx>W-40){bx=W-40;bdir=-1}}else meter-=4.5*dt;
+  items.forEach(it=>it.y+=it.vy*dt);
+  items=items.filter(it=>{if(st==="play"&&it.y>PY-6&&it.y<PY+34&&Math.abs(it.x-px)<22){hit(it);return false}return it.y<H+20});
+  if(st!=="play")return;
+  if(!boss()&&meter>=100){setSt("clear");good()}
+  if(!boss()&&meter<=0){meter=0;setSt("lose")}}
+ function drawItem(it){const x=it.x,y=it.y;
+  if(it.t==="choc"){R2("#ffd166",x-12,y-4,4,8);R2("#ffd166",x+8,y-4,4,8);R2("#6b3a1f",x-8,y-5,16,10);R2("#8a4a24",x-6,y-3,4,6)}
+  else if(it.t==="momo"){c.fillStyle="#f4efe6";c.beginPath();c.arc(x,y+3,9,Math.PI,0);c.fill();R2("#f4efe6",x-9,y+3,18,4);R2("#cfc6b6",x-1,y-6,2,4)}
+  else if(it.t==="gol"){c.fillStyle="#d9a55b";c.beginPath();c.arc(x,y,9,0,7);c.fill();c.fillStyle="#5a3b1d";c.beginPath();c.arc(x,y-2,3,0,7);c.fill()}
+  else if(it.t==="moz"){R2("#f2a541",x-4,y-10,8,20);R2("#fff3c4",x-2,y-12,4,3)}
+  else if(it.t==="bolt"){c.fillStyle="#ffe14d";c.beginPath();c.moveTo(x+2,y-12);c.lineTo(x-7,y+2);c.lineTo(x,y+2);c.lineTo(x-3,y+12);c.lineTo(x+7,y-2);c.lineTo(x,y-2);c.closePath();c.fill()}
+  else if(it.t==="no"){R2("#ff5d73",x-14,y-8,28,16);c.fillStyle="#fff";c.font='8px "Press Start 2P"';c.fillText("NO",x-8,y+4)}
+  else if(it.t==="clock"){c.fillStyle="#fdf3ff";c.beginPath();c.arc(x,y,9,0,7);c.fill();c.strokeStyle="#1d1433";c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-6);c.moveTo(x,y);c.lineTo(x+4,y);c.stroke()}}
+ function bar(x,y,w,h,f,col){R2("#5e5478",x,y,w,h);R2("#140d26",x+2,y+2,w-4,h-4);R2(col,x+2,y+2,Math.max(0,(w-4)*f),h-4)}
+ function lines(arr,y){c.textAlign="center";arr.forEach((l,i)=>{c.fillStyle=l.c||"#fdf3ff";c.font=(l.z||8)+'px "Press Start 2P"';c.fillText(l.t,W/2,y+i*24)});c.textAlign="left"}
+ function draw(){
+  R2("#140d26",0,0,W,H);for(let i=0;i<24;i++)R2("#3b2d6b",(i*53+11)%W,(i*97+7)%(H-80),2,2);R2("#2d5e35",0,H-20,W,20);
+  if(boss())drawBunny(c,bx-24,40,4,{angry:true});
+  items.forEach(drawItem);drawBunny(c,px-12,PY,2,{bag:true});
+  c.font='8px "Press Start 2P"';c.fillStyle="#fdf3ff";
+  if(boss()){c.fillText("HANGRY JAANU MOOD",10,14);bar(10,20,W-20,10,mood/100,"#ff5d73");c.fillStyle="#fdf3ff";c.fillText("LIVES x"+lives,10,H-6)}
+  else{c.fillText("JAANU'S FOOD METER",10,14);bar(10,20,W-20,10,Math.max(0,meter)/100,meter<30?"#ff5d73":"#7be0c3");c.fillStyle="#fdf3ff";c.fillText(LV[Math.min(lvl,2)].n+": "+LV[Math.min(lvl,2)].s,10,H-6)}
+  fl.forEach(f=>{c.fillStyle=f.c;c.font='8px "Press Start 2P"';c.fillText(f.s,Math.max(4,Math.min(W-100,f.x-30)),f.y)});
+  if(st!=="play"){c.fillStyle="rgba(20,13,38,.82)";c.fillRect(0,130,W,140);
+   const O={menu:[{t:"KEEP JAANU FED",z:12,c:"#ffd166"},{t:"catch the food"},{t:"dodge irritation + NO"},{t:"press START"}],
+    intro:boss()?[{t:"FINAL BOSS",z:12,c:"#ff5d73"},{t:"HANGRY JAANU"},{t:"don't argue."},{t:"just feed her."}]:[{t:LV[lvl].n,z:12,c:"#ffd166"},{t:LV[lvl].s},{t:"fill the meter to 100"}],
+    pause:[{t:"PAUSED",z:12,c:"#ffd166"}],
+    clear:[{t:"LEVEL CLEAR!",z:12,c:"#7be0c3"},{t:"Jaanu: fed (for now)"},{t:"press NEXT LEVEL"}],
+    lose:boss()?[{t:"SHE WON THIS ROUND",z:10,c:"#ff5d73"},{t:"(she usually does)"},{t:"try again"}]:[{t:"JAANU GOT HANGRY",z:10,c:"#ff5d73"},{t:"you know what that means"},{t:"try again"}],
+    win:[{t:"YOU WIN",z:14,c:"#ffd166"},{t:"JAANU: FED"},{t:"MOOD: RESTORED"}]}[st]||[];
+   lines(O,166)}}
+ function frame(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;update(dt);draw();raf=requestAnimationFrame(frame)}
+ function run(){cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}
+ function stop(){cancelAnimationFrame(raf);raf=0;keys.L=keys.R=false;if(st==="play")setSt("pause")}
+ $("#gGo").addEventListener("click",()=>{if(soundOn)ac();if(st==="menu"||st==="win")start(0);else if(st==="lose")start(lvl);else if(st==="clear")start(lvl+1);else if(st==="play")setSt("pause");else if(st==="pause")setSt("play")});
+ $("#gArgue").addEventListener("click",()=>{say("he never argues.",bx,"#fdf3ff");setTimeout(()=>say("not how this works.",bx,"#fdf3ff"),500);bad()});
+ const hold=(id,k)=>{const b=$(id);b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{keys[k]=false}))};
+ hold("#gL","L");hold("#gR","R");
+ let drag=false;const mv=e=>{const r=cv.getBoundingClientRect();px=Math.max(16,Math.min(W-16,(e.clientX-r.left)/r.width*W))};
+ cv.addEventListener("pointerdown",e=>{drag=true;mv(e)});cv.addEventListener("pointermove",e=>{if(drag||e.pointerType==="mouse")mv(e)});window.addEventListener("pointerup",()=>{drag=false});
+ document.addEventListener("keydown",e=>{if(cur!=="arcade")return;if(e.key==="ArrowLeft"){keys.L=true;e.preventDefault()}if(e.key==="ArrowRight"){keys.R=true;e.preventDefault()}});
+ document.addEventListener("keyup",e=>{if(e.key==="ArrowLeft")keys.L=false;if(e.key==="ArrowRight")keys.R=false});
+ return {run:run,stop:stop,draw:draw};
+})();
+R.arcade=()=>{$("#gWin").style.display=S.a.includes("fed")?"block":"none";refreshWr();G.draw();G.run()};
+
+document.addEventListener("click",e=>{
+ const w=e.target.closest(".wr");if(w){collect(+w.dataset.w);return}
+ if(e.target.closest("[data-panic]")){panic();return}
+ const g=e.target.closest("[data-go]");if(g){show(g.dataset.go);return}
+ const lb=e.target.closest("[data-l]");if(lb){const i=+lb.dataset.l;if(isOpen(lt(LETTERS[i])))openLetter(i);else toast("Opens at "+LETTERS[i].time+". Patience, birthday boy.");return}
+ if(e.target.closest("[data-song]")){window.open(SONG_URL,"_blank");return}
+ if(e.target.matches&&e.target.matches("img.blur")){e.target.classList.toggle("unb");return}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")panic()});
+
+$("#cd503").dataset.cd=T0.getTime();
+$("#go").addEventListener("click",search);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+$("#q").addEventListener("input",()=>{$("#msg").textContent=""});
+$("#b503").addEventListener("click",e=>{e.preventDefault();show("s404")});
+$("#boot").addEventListener("click",()=>{if(cur==="boot")show("title")});
+$("#tStart").addEventListener("click",()=>{S.booted=true;save();ach("boot");show("map")});
+$("#tSnd").addEventListener("click",()=>setSound(!soundOn));
+$("#hudSnd").addEventListener("click",()=>setSound(!soundOn));
+$("#mX").addEventListener("click",hideModal);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")hideModal()});
+$("#exPrev").addEventListener("click",()=>{ei=(ei-1+EXH.length)%EXH.length;re()});
+$("#exNext").addEventListener("click",()=>{ei=(ei+1)%EXH.length;re()});
+$("#achBtn").addEventListener("click",()=>modal(`<div class="px" style="font-size:10px;color:var(--yel);margin-bottom:12px">ACHIEVEMENTS</div>`+Object.keys(ACH).map(k=>`<p>${S.a.includes(k)?"★":"☆"} ${ACH[k]}</p>`).join("")));
+$("#slide").addEventListener("click",e=>{if(e.target.closest("button"))return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX-r.left<r.width*.33){if(si>0)si--}else{if(si<SLIDES.length-1)si++}rs()});
+$("#rate").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="btn" data-r="${n}" style="padding:8px 6px;margin:4px 3px;min-width:32px">${n}</button>`).join("");
+$("#rate").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const n=+b.dataset.r;$("#rateOut").textContent=(n<=3?"Harsh. Accurate, but harsh.":n<=7?"Generous. The teacher clearly loves the student.":"A "+n+"? You're lying and we both know it.")+" Final result: the teacher also failed. Student gets 22/10 for effort.";ach("telugu")});
+$("#quiz").addEventListener("click",e=>{if(e.target.id==="qAgain"){qi=0;qs=0;rq();return}const b=e.target.closest("[data-o]");if(!b||qlock)return;qlock=true;const x=QUIZ[qi],ok=+b.dataset.o===x.a;if(ok){qs++;good()}else bad();b.style.background=ok?"#2f7a5a":"#8a2b3b";$("#qf").textContent=ok?x.y:x.n;setTimeout(()=>{qi++;rq()},2200)});
+$("#roll").addEventListener("animationend",post);
+$("#rollBox").addEventListener("click",post);
+if(PREVIEW)$("#pv").style.display="block";
+refreshWr();
+
+setInterval(()=>{document.querySelectorAll("[data-cd]").forEach(el=>{const ms=+el.dataset.cd-Date.now();el.textContent=ms>0?fmt(ms):(el.dataset.done||"now")});
+ if((cur==="letters"||cur==="map")&&lkey()!==lk)R[cur]()},1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FDF1DC">
+<title>for Mokshiee 💌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   💗 for Mokshiee — made by his Jaanu
+   (all the words you might want to edit live in the HTML below
+    and in the CONFIG section at the top of the code below)
+   ============================================================ */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --cream:#FFF6E6;
+  --cream-2:#FFFDF6;
+  --pink:#F8C7D8;
+  --pink-soft:#FBDCE7;
+  --pink-strong:#F58FB0;
+  --pink-deep:#E36B96;
+  --peach:#F7D9BE;
+  --brown:#7A5A40;
+  --brown-deep:#5F4530;
+  --text:#6B4E36;
+  --shadow-pink: rgba(243,131,172,.35);
+}
+
+html, body { height:100%; }
+
+body{
+  font-family:'Fredoka', 'Comic Sans MS', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow:hidden;
+  height:100vh;
+  height:100dvh;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ---------- wavy pastel stripes background ---------- */
+#stripes{ position:fixed; inset:0; z-index:0; }
+#stripes svg{ width:100%; height:100%; display:block; animation: stripeBreathe 14s ease-in-out infinite; }
+@keyframes stripeBreathe{ 0%,100%{ transform: translateX(0) scale(1.04);} 50%{ transform: translateX(8px) scale(1.04);} }
+
+/* ---------- floating hearts layer ---------- */
+#floaties{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.floaty{
+  position:absolute; bottom:-40px;
+  font-size:22px; opacity:0;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp{
+  0%{ transform: translateY(0) rotate(0deg); opacity:0; }
+  10%{ opacity:.7; }
+  90%{ opacity:.5; }
+  100%{ transform: translateY(-110vh) rotate(30deg); opacity:0; }
+}
+
+/* ---------- pages ---------- */
+#app{ position:relative; z-index:3; height:100%; }
+.page{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  text-align:center;
+  padding: max(46px, env(safe-area-inset-top)) 26px 46vh;
+  opacity:0; pointer-events:none;
+  transform: translateY(26px) scale(.98);
+  transition: opacity .55s cubic-bezier(.34,1.3,.4,1), transform .55s cubic-bezier(.34,1.3,.4,1);
+  overflow-y:auto;
+}
+.page.short-g{ padding-bottom: 26vh; }
+.page.active{ opacity:1; pointer-events:auto; transform:none; }
+
+/* staggered pop-in of page children */
+.pop{ opacity:0; }
+.page.active .pop{ animation: popIn .65s cubic-bezier(.34,1.5,.4,1) both; animation-delay: var(--d, 0s); }
+@keyframes popIn{
+  0%{ opacity:0; transform: translateY(16px) scale(.85); }
+  70%{ opacity:1; transform: translateY(-4px) scale(1.04); }
+  100%{ opacity:1; transform:none; }
+}
+
+.eyebrow{
+  font-size:.85rem; font-weight:600; letter-spacing:.14em; text-transform:lowercase;
+  color:#C4849B; margin-bottom:10px;
+}
+h1{
+  font-size: clamp(1.8rem, 7.6vw, 2.9rem);
+  font-weight:700; color:var(--brown-deep);
+  line-height:1.15; margin-bottom:14px;
+  text-wrap: balance;
+}
+.sub{
+  font-size: clamp(1rem, 4.2vw, 1.2rem);
+  font-weight:500; line-height:1.55;
+  max-width:34ch; margin-bottom:26px;
+}
+.hand{
+  font-family:'Caveat', cursive;
+  color: var(--pink-deep);
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:inherit; border:none; cursor:pointer;
+  border-radius:999px;
+  padding: 15px 34px;
+  font-size:1.15rem; font-weight:600; color:#fff;
+  background: linear-gradient(180deg, #FBAECB, #F583AC);
+  box-shadow: 0 6px 0 var(--pink-deep), 0 12px 26px var(--shadow-pink);
+  transition: transform .18s cubic-bezier(.34,1.6,.4,1), box-shadow .18s;
+  position:relative;
+}
+.btn:active{ transform: translateY(5px) scale(.97); box-shadow: 0 1px 0 var(--pink-deep), 0 4px 12px var(--shadow-pink); }
+.btn.ghost{
+  background: var(--cream-2); color:#B98A6B;
+  box-shadow: 0 6px 0 #E8CBAA, 0 10px 20px rgba(185,138,107,.18);
+}
+.btn.ghost:active{ box-shadow: 0 1px 0 #E8CBAA, 0 4px 10px rgba(185,138,107,.18); }
+.btn.wiggle{ animation: wig 3.2s ease-in-out infinite; }
+@keyframes wig{ 0%,100%{ transform: rotate(0);} 3%{ transform: rotate(-2.5deg) scale(1.03);} 6%{ transform: rotate(2.5deg);} 9%{ transform: rotate(0);} }
+.btn.pulse{ animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.05);} }
+
+.btn-row{
+  display:flex; gap:18px; align-items:center; justify-content:center; flex-wrap:wrap;
+  min-height:120px;
+}
+#yesBtn{
+  transform: scale(var(--yesScale, 1));
+  transition: transform .55s cubic-bezier(.3,1.7,.4,1);
+  z-index:2;
+}
+#noBtn{ z-index:1; }
+#noBtn.shake{ animation: shake .45s ease-in-out; }
+@keyframes shake{
+  0%,100%{ transform: translateX(0) rotate(0); }
+  20%{ transform: translateX(-8px) rotate(-3deg); }
+  40%{ transform: translateX(8px) rotate(3deg); }
+  60%{ transform: translateX(-6px) rotate(-2deg); }
+  80%{ transform: translateX(6px) rotate(2deg); }
+}
+#noBtn.became-yes{
+  background: linear-gradient(180deg, #FBAECB, #F583AC);
+  color:#fff;
+  box-shadow: 0 6px 0 var(--pink-deep), 0 12px 26px var(--shadow-pink);
+}
+.tiny-note{ font-size:.85rem; color:#C4849B; margin-top:16px; font-weight:500; }
+
+/* ---------- reason cards ---------- */
+.card{
+  background: var(--cream-2);
+  border: 3px dashed var(--pink);
+  border-radius: 24px;
+  padding: 26px 24px;
+  max-width: 340px; width:100%;
+  box-shadow: 0 14px 30px rgba(122,90,64,.12);
+  margin-bottom:24px;
+  transform: rotate(var(--tilt, -1.5deg));
+}
+.card .card-flower{ width:46px; height:46px; display:block; margin:0 auto 10px; animation: flowerSway 6s ease-in-out infinite; }
+.card p{ font-size:1.08rem; font-weight:500; line-height:1.55; color:var(--text); }
+.card.swap{ animation: cardSwap .55s cubic-bezier(.34,1.5,.4,1); }
+@keyframes cardSwap{
+  0%{ opacity:0; transform: rotate(var(--tilt)) translateY(18px) scale(.85); }
+  70%{ opacity:1; transform: rotate(var(--tilt)) translateY(-5px) scale(1.04); }
+  100%{ opacity:1; transform: rotate(var(--tilt)); }
+}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed; top:16%; left:50%;
+  transform: translateX(-50%) scale(0);
+  background: var(--cream-2); color: var(--pink-deep);
+  font-weight:700; font-size:1.2rem;
+  padding: 12px 26px; border-radius:999px;
+  border: 3px solid var(--pink);
+  box-shadow: 0 10px 26px rgba(122,90,64,.15);
+  z-index:60; pointer-events:none;
+}
+#toast.show{ animation: toastPop .9s cubic-bezier(.34,1.5,.4,1) both; }
+@keyframes toastPop{
+  0%{ transform: translateX(-50%) scale(0) rotate(-8deg); }
+  35%{ transform: translateX(-50%) scale(1.1) rotate(2deg); }
+  60%{ transform: translateX(-50%) scale(1); }
+  100%{ transform: translateX(-50%) scale(1); opacity:1; }
+}
+
+/* ---------- particles ---------- */
+#confetti{ position:fixed; inset:0; z-index:50; pointer-events:none; overflow:hidden; }
+.confetto{
+  position:absolute; top:-6vh;
+  animation: fall linear forwards;
+}
+@keyframes fall{
+  to{ transform: translateY(115vh) rotate(var(--r, 360deg)); }
+}
+.chip{
+  position:absolute; top:-6vh; border-radius:3px;
+  animation: fall linear forwards;
+}
+.burst-heart{
+  position:absolute;
+  animation: fly .95s cubic-bezier(.1,.7,.4,1) forwards;
+}
+@keyframes fly{
+  to{ transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.2); opacity:0; }
+}
+.tap-heart{
+  position:absolute; pointer-events:none;
+  animation: heartUp 1s ease-out forwards;
+}
+@keyframes heartUp{
+  0%{ transform: translate(-50%,-50%) scale(.4); opacity:1; }
+  100%{ transform: translate(-50%,-160%) scale(1.15) rotate(-12deg); opacity:0; }
+}
+
+/* ============================================================
+   🦒 THE GIRAFFE — signature element, reacts to everything
+   ============================================================ */
+#giraffeWrap{
+  position:fixed; bottom:-8px; left:50%;
+  width: min(62vw, 290px);
+  transform: translateX(-50%) scale(var(--gs, 1));
+  transform-origin: bottom center;
+  transition: transform .8s cubic-bezier(.34,1.3,.4,1);
+  z-index:2; pointer-events:none;
+}
+body[data-page="p-reasons"] #giraffeWrap{ --gs:.56; }
+body[data-page="p-final"] #giraffeWrap{ --gs:.5; }
+
+#gsvg{
+  display:block; width:100%;
+  animation: sway 5.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes sway{ 0%,100%{ transform: rotate(-1.6deg);} 50%{ transform: rotate(1.6deg);} }
+body.g-party #gsvg{ animation: partyBounce .5s ease-in-out infinite alternate; }
+@keyframes partyBounce{ from{ transform: translateY(0) rotate(-1deg);} to{ transform: translateY(-14px) rotate(1deg);} }
+
+/* blinking */
+.blink{
+  transform-box: fill-box; transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+@keyframes blink{
+  0%, 91%{ transform: scaleY(1); }
+  94%{ transform: scaleY(.06); }
+  97%, 100%{ transform: scaleY(1); }
+}
+
+/* ears — wiggle on inner group, droop on outer */
+.earWiggle{ transform-box: fill-box; transform-origin: center; animation: earWig 6s ease-in-out infinite; }
+@keyframes earWig{ 0%,90%,100%{ transform: rotate(0);} 93%{ transform: rotate(7deg);} 96%{ transform: rotate(-5deg);} }
+#earL, #earR{ transform-box: fill-box; transition: transform .5s cubic-bezier(.34,1.4,.4,1); }
+#earL{ transform-origin: right center; }
+#earR{ transform-origin: left center; }
+body.g-sad-1 #earL{ transform: rotate(-24deg); }
+body.g-sad-1 #earR{ transform: rotate(24deg); }
+body.g-sad-2 #earL{ transform: rotate(-36deg); }
+body.g-sad-2 #earR{ transform: rotate(36deg); }
+body.g-sad-3 #earL{ transform: rotate(-48deg); }
+body.g-sad-3 #earR{ transform: rotate(48deg); }
+
+/* ---------- per-page expressions ---------- */
+#mouthFlat, #eyesHeart, #heartAbove{ opacity:0; }
+#mouthFlat, #eyesHeart, #eyesNormal, #eyesHappy, .blush{ transition: opacity .35s; }
+body[data-page="p-sorry"] #mouthSmile{ opacity:0; }
+body[data-page="p-sorry"] #mouthFlat{ opacity:1; }
+body[data-page="p-sorry"] #brows{ opacity:1; }
+body[data-page="p-sorry"] #earL{ transform: rotate(-14deg); }
+body[data-page="p-sorry"] #earR{ transform: rotate(14deg); }
+body[data-page="p-forgive"] #mouthSmile{ opacity:0; }
+body[data-page="p-forgive"] #mouthFlat{ opacity:1; }
+body[data-page="p-loveq"] #eyesNormal{ opacity:0; }
+body[data-page="p-loveq"] #eyesHeart{ opacity:1; }
+body[data-page="p-loveq"] #mouthSmile{ opacity:0; }
+body[data-page="p-loveq"] #mouthParty{ opacity:1; }
+body[data-page="p-loveq"] .blush{ opacity:.85; }
+body[data-page="p-reasons"] #mouthSmile{ opacity:0; }
+body[data-page="p-reasons"] #mouthParty{ opacity:1; }
+body[data-page="p-final"] #eyesNormal{ opacity:0; }
+body[data-page="p-final"] #eyesHappy{ opacity:1; }
+body[data-page="p-final"] #heartAbove{ opacity:1; animation: heartBob 1.6s ease-in-out infinite; }
+.heartEye{ transform-box: fill-box; transform-origin: center; animation: heartBeat 1s ease-in-out infinite; }
+@keyframes heartBeat{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.22);} }
+@keyframes heartBob{ 0%,100%{ transform: translateY(0) scale(1);} 50%{ transform: translateY(-6px) scale(1.12);} }
+
+/* mouth + brows */
+#mouthFrown, #brows{ opacity:0; transition: opacity .35s; }
+body.g-sad-1 #mouthSmile, body.g-sad-2 #mouthSmile, body.g-sad-3 #mouthSmile{ opacity:0; }
+body.g-sad-1 #mouthFrown, body.g-sad-2 #mouthFrown, body.g-sad-3 #mouthFrown{ opacity:1; }
+body.g-sad-1 #mouthFlat, body.g-sad-2 #mouthFlat, body.g-sad-3 #mouthFlat{ opacity:0; }
+body.g-sad-1 #brows, body.g-sad-2 #brows, body.g-sad-3 #brows{ opacity:1; }
+#mouthSmile{ transition: opacity .35s; }
+
+/* tears */
+#tearL, #tearR{ opacity:0; }
+body.g-sad-2 #tearL, body.g-sad-3 #tearL{ opacity:1; animation: tearfall 1.15s ease-in infinite; }
+body.g-sad-3 #tearR{ opacity:1; animation: tearfall 1.15s ease-in infinite .5s; }
+@keyframes tearfall{
+  0%{ transform: translateY(0); opacity:.95; }
+  75%{ opacity:.85; }
+  100%{ transform: translateY(26px); opacity:0; }
+}
+
+/* rain cloud */
+#cloud{ opacity:0; transform: translateY(-8px) scale(.7); transform-box: fill-box; transform-origin:center; transition: all .5s cubic-bezier(.34,1.4,.4,1); }
+body.g-sad-2 #cloud, body.g-sad-3 #cloud{ opacity:1; transform: none; }
+.drop{ opacity:0; }
+body.g-sad-2 .drop, body.g-sad-3 .drop{ animation: rainDrop 1.1s linear infinite; }
+.drop.d2{ animation-delay:.35s !important; }
+.drop.d3{ animation-delay:.7s !important; }
+@keyframes rainDrop{
+  0%{ transform: translateY(0); opacity:0; }
+  25%{ opacity:1; }
+  100%{ transform: translateY(18px); opacity:0; }
+}
+
+/* party hat + happy eyes */
+#hat{ opacity:0; transform: translateY(-10px) scale(.5) rotate(-14deg); transform-box: fill-box; transform-origin: bottom center; transition: all .45s cubic-bezier(.34,1.6,.4,1); }
+body.g-party #hat{ opacity:1; transform: rotate(8deg); }
+#eyesHappy{ opacity:0; }
+body.g-party #eyesHappy{ opacity:1; }
+body.g-party #eyesNormal{ opacity:0; }
+body.g-party #mouthSmile{ opacity:0; }
+body.g-party #mouthParty{ opacity:1; }
+#mouthParty{ opacity:0; transition: opacity .3s; }
+
+/* flower sway */
+#flower{ transform-box: fill-box; transform-origin: center; animation: flowerSway 6s ease-in-out infinite; }
+@keyframes flowerSway{ 0%,100%{ transform: rotate(-6deg);} 50%{ transform: rotate(6deg);} }
+
+/* sparkles near giraffe when party */
+.gspark{ opacity:0; transform-box: fill-box; transform-origin:center; }
+body.g-party .gspark{ animation: sparkle 1.2s ease-in-out infinite; }
+.gspark.s2{ animation-delay:.4s !important; }
+.gspark.s3{ animation-delay:.8s !important; }
+@keyframes sparkle{
+  0%,100%{ opacity:0; transform: scale(.4) rotate(0deg); }
+  50%{ opacity:1; transform: scale(1.15) rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001s !important;
+  }
+}
+</style>
+</head>
+<body data-page="p-landing">
+
+<!-- wavy pastel stripes, hand-drawn feel -->
+<div id="stripes" aria-hidden="true">
+<svg viewBox="0 0 420 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect x="-40" y="-40" width="500" height="1040" fill="#FFF6E6"/>
+  <g fill="none" stroke-linecap="round">
+    <!-- wide pink waves -->
+    <path stroke="#F8C7D8" stroke-width="24" d="M14 -20 C25 110 3 230 14 350 C25 470 3 590 14 710 C25 830 3 900 14 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M56 -20 C67 110 45 230 56 350 C67 470 45 590 56 710 C67 830 45 900 56 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M98 -20 C109 110 87 230 98 350 C109 470 87 590 98 710 C109 830 87 900 98 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M140 -20 C151 110 129 230 140 350 C151 470 129 590 140 710 C151 830 129 900 140 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M182 -20 C193 110 171 230 182 350 C193 470 171 590 182 710 C193 830 171 900 182 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M224 -20 C235 110 213 230 224 350 C235 470 213 590 224 710 C235 830 213 900 224 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M266 -20 C277 110 255 230 266 350 C277 470 255 590 266 710 C277 830 255 900 266 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M308 -20 C319 110 297 230 308 350 C319 470 297 590 308 710 C319 830 297 900 308 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M350 -20 C361 110 339 230 350 350 C361 470 339 590 350 710 C361 830 339 900 350 980"/>
+    <path stroke="#F8C7D8" stroke-width="24" d="M392 -20 C403 110 381 230 392 350 C403 470 381 590 392 710 C403 830 381 900 392 980"/>
+    <!-- thin white waves -->
+    <path stroke="#FFFDF7" stroke-width="5" d="M31 -20 C42 110 20 230 31 350 C42 470 20 590 31 710 C42 830 20 900 31 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M73 -20 C84 110 62 230 73 350 C84 470 62 590 73 710 C84 830 62 900 73 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M115 -20 C126 110 104 230 115 350 C126 470 104 590 115 710 C126 830 104 900 115 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M157 -20 C168 110 146 230 157 350 C168 470 146 590 157 710 C168 830 146 900 157 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M199 -20 C210 110 188 230 199 350 C210 470 188 590 199 710 C210 830 188 900 199 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M241 -20 C252 110 230 230 241 350 C252 470 230 590 241 710 C252 830 230 900 241 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M283 -20 C294 110 272 230 283 350 C294 470 272 590 283 710 C294 830 272 900 283 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M325 -20 C336 110 314 230 325 350 C336 470 314 590 325 710 C336 830 314 900 325 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M367 -20 C378 110 356 230 367 350 C378 470 356 590 367 710 C378 830 356 900 367 980"/>
+    <path stroke="#FFFDF7" stroke-width="5" d="M409 -20 C420 110 398 230 409 350 C420 470 398 590 409 710 C420 830 398 900 409 980"/>
+    <!-- thin peach waves -->
+    <path stroke="#F7D9BE" stroke-width="8" d="M40 -20 C51 110 29 230 40 350 C51 470 29 590 40 710 C51 830 29 900 40 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M82 -20 C93 110 71 230 82 350 C93 470 71 590 82 710 C93 830 71 900 82 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M124 -20 C135 110 113 230 124 350 C135 470 113 590 124 710 C135 830 113 900 124 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M166 -20 C177 110 155 230 166 350 C177 470 155 590 166 710 C177 830 155 900 166 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M208 -20 C219 110 197 230 208 350 C219 470 197 590 208 710 C219 830 197 900 208 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M250 -20 C261 110 239 230 250 350 C261 470 239 590 250 710 C261 830 239 900 250 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M292 -20 C303 110 281 230 292 350 C303 470 281 590 292 710 C303 830 281 900 292 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M334 -20 C345 110 323 230 334 350 C345 470 323 590 334 710 C345 830 323 900 334 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M376 -20 C387 110 365 230 376 350 C387 470 365 590 376 710 C387 830 365 900 376 980"/>
+    <path stroke="#F7D9BE" stroke-width="8" d="M418 -20 C429 110 407 230 418 350 C429 470 407 590 418 710 C429 830 407 900 418 980"/>
+  </g>
+</svg>
+</div>
+
+<div id="floaties" aria-hidden="true"></div>
+
+<!-- ============ THE GIRAFFE ============ -->
+<div id="giraffeWrap" aria-hidden="true">
+<svg id="gsvg" viewBox="0 0 220 262" xmlns="http://www.w3.org/2000/svg">
+  <g id="gwrap">
+    <!-- rain cloud (sad mode) -->
+    <g transform="translate(168,30)">
+      <g id="cloud">
+        <ellipse cx="0" cy="10" rx="17" ry="11" fill="#EAF1F7"/>
+        <ellipse cx="14" cy="5" rx="13" ry="10" fill="#F2F7FB"/>
+        <ellipse cx="-14" cy="7" rx="12" ry="9" fill="#E2ECF4"/>
+        <line class="drop"    x1="-9" y1="22" x2="-9" y2="29" stroke="#A9D6F2" stroke-width="3" stroke-linecap="round"/>
+        <line class="drop d2" x1="1"  y1="22" x2="1"  y2="29" stroke="#A9D6F2" stroke-width="3" stroke-linecap="round"/>
+        <line class="drop d3" x1="11" y1="22" x2="11" y2="29" stroke="#A9D6F2" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- party sparkles -->
+    <g fill="#F6C75E">
+      <g transform="translate(38,60)"><path class="gspark" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z"/></g>
+      <g transform="translate(186,84)"><path class="gspark s2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#F58FB0"/></g>
+      <g transform="translate(52,130)"><path class="gspark s3" d="M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4 Z" fill="#F6C75E"/></g>
+    </g>
+
+    <!-- neck -->
+    <rect x="88" y="138" width="44" height="126" rx="20" fill="#F3CD96"/>
+    <ellipse cx="100" cy="192" rx="10" ry="13" fill="#E3A96C" opacity=".8"/>
+    <ellipse cx="121" cy="218" rx="11" ry="14" fill="#E3A96C" opacity=".8"/>
+    <ellipse cx="97"  cy="243" rx="9"  ry="12" fill="#E3A96C" opacity=".8"/>
+
+    <!-- ears (behind head) -->
+    <g transform="translate(66,88)">
+      <g id="earL">
+        <g class="earWiggle">
+          <ellipse cx="-15" cy="-3" rx="18" ry="10" fill="#F3CD96" transform="rotate(-22)"/>
+          <ellipse cx="-16" cy="-3" rx="10" ry="5"  fill="#F6C9CD" transform="rotate(-22)"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(154,88)">
+      <g id="earR">
+        <g class="earWiggle">
+          <ellipse cx="15" cy="-3" rx="18" ry="10" fill="#F3CD96" transform="rotate(22)"/>
+          <ellipse cx="16" cy="-3" rx="10" ry="5"  fill="#F6C9CD" transform="rotate(22)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ossicones -->
+    <rect x="93"  y="42" width="7" height="27" rx="3.5" fill="#E3A96C"/>
+    <rect x="120" y="42" width="7" height="27" rx="3.5" fill="#E3A96C"/>
+    <circle cx="96.5"  cy="40" r="8" fill="#B9835A"/>
+    <circle cx="123.5" cy="40" r="8" fill="#B9835A"/>
+    <path d="M92 34 L90.5 29.5" stroke="#8F5F3D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M96.5 33 L96.5 28.5" stroke="#8F5F3D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M101 34 L102.5 29.5" stroke="#8F5F3D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M119 34 L117.5 29.5" stroke="#8F5F3D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M123.5 33 L123.5 28.5" stroke="#8F5F3D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M128 34 L129.5 29.5" stroke="#8F5F3D" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- party hat sits between ossicones -->
+    <g transform="translate(110,28)">
+      <g id="hat">
+        <path d="M-13 30 L13 30 L0 -6 Z" fill="#F58FB0"/>
+        <circle cx="-4" cy="20" r="2.4" fill="#FFF3D9"/>
+        <circle cx="5"  cy="12" r="2.2" fill="#FFF3D9"/>
+        <circle cx="-1" cy="4"  r="1.9" fill="#FFF3D9"/>
+        <circle cx="0" cy="-7" r="4.6" fill="#FFF3D9"/>
+      </g>
+    </g>
+
+    <!-- head -->
+    <ellipse cx="110" cy="108" rx="47" ry="41" fill="#F3CD96"/>
+    <!-- hair tuft -->
+    <path d="M100 70 C102 58 108 56 110 62 C112 54 118 56 119 62 C123 58 125 63 122 70 Z" fill="#E8B478"/>
+    <!-- head patches -->
+    <ellipse cx="74"  cy="94"  rx="9" ry="12" fill="#E3A96C" opacity=".5"/>
+    <ellipse cx="147" cy="118" rx="8" ry="11" fill="#E3A96C" opacity=".45"/>
+
+    <!-- muzzle -->
+    <ellipse cx="110" cy="132" rx="29" ry="19" fill="#F8E3BE"/>
+    <ellipse cx="99"  cy="129" rx="3.4" ry="4.6" fill="#C08A57"/>
+    <ellipse cx="121" cy="129" rx="3.4" ry="4.6" fill="#C08A57"/>
+    <path id="mouthSmile" d="M101 142 Q110 150 119 142" stroke="#B27A4B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path id="mouthFrown" d="M101 147 Q110 140 119 147" stroke="#B27A4B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path id="mouthParty" d="M102 141 Q110 153 118 141 Q110 146 102 141 Z" fill="#B26247"/>
+    <path id="mouthFlat" d="M103 144 L117 144" stroke="#B27A4B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+    <!-- brows (worried) -->
+    <g id="brows" stroke="#B27A4B" stroke-width="3" stroke-linecap="round">
+      <path d="M80 90 L94 85"/>
+      <path d="M140 90 L126 85"/>
+    </g>
+
+    <!-- eyes -->
+    <g id="eyesNormal">
+      <g class="blink">
+        <ellipse cx="88" cy="101" rx="6.5" ry="8.5" fill="#3E2A20"/>
+        <circle cx="86.2" cy="97.6" r="2.3" fill="#fff"/>
+        <circle cx="90.2" cy="103.4" r="1.2" fill="#fff" opacity=".9"/>
+        <path d="M80.5 93.5 L77 90" stroke="#3E2A20" stroke-width="2" stroke-linecap="round"/>
+        <path d="M84 91.5 L82 87.5" stroke="#3E2A20" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g class="blink">
+        <ellipse cx="132" cy="101" rx="6.5" ry="8.5" fill="#3E2A20"/>
+        <circle cx="130.2" cy="97.6" r="2.3" fill="#fff"/>
+        <circle cx="134.2" cy="103.4" r="1.2" fill="#fff" opacity=".9"/>
+        <path d="M139.5 93.5 L143 90" stroke="#3E2A20" stroke-width="2" stroke-linecap="round"/>
+        <path d="M136 91.5 L138 87.5" stroke="#3E2A20" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- happy closed eyes (party) -->
+    <g id="eyesHappy" stroke="#3E2A20" stroke-width="3.2" fill="none" stroke-linecap="round">
+      <path d="M81 102 Q88 94 95 102"/>
+      <path d="M125 102 Q132 94 139 102"/>
+    </g>
+    <!-- heart eyes (love mode) -->
+    <g id="eyesHeart" fill="#EF6E96">
+      <g transform="translate(88,100)"><path class="heartEye" d="M0 5 C -1.4 3.6 -7 -0.4 -7 -4 C -7 -6.4 -5.2 -7.8 -3.2 -7.8 C -1.9 -7.8 -0.6 -7 0 -5.8 C 0.6 -7 1.9 -7.8 3.2 -7.8 C 5.2 -7.8 7 -6.4 7 -4 C 7 -0.4 1.4 3.6 0 5 Z"/></g>
+      <g transform="translate(132,100)"><path class="heartEye" d="M0 5 C -1.4 3.6 -7 -0.4 -7 -4 C -7 -6.4 -5.2 -7.8 -3.2 -7.8 C -1.9 -7.8 -0.6 -7 0 -5.8 C 0.6 -7 1.9 -7.8 3.2 -7.8 C 5.2 -7.8 7 -6.4 7 -4 C 7 -0.4 1.4 3.6 0 5 Z"/></g>
+    </g>
+
+    <!-- tears -->
+    <g transform="translate(88,113)"><path id="tearL" d="M0 0 C3 5 3 9 0 11.5 C-3 9 -3 5 0 0 Z" fill="#9FD3F2"/></g>
+    <g transform="translate(132,113)"><path id="tearR" d="M0 0 C3 5 3 9 0 11.5 C-3 9 -3 5 0 0 Z" fill="#9FD3F2"/></g>
+
+    <!-- blush -->
+    <ellipse class="blush" cx="78"  cy="119" rx="7.5" ry="4.5" fill="#F5A8B8" opacity=".55"/>
+    <ellipse class="blush" cx="142" cy="119" rx="7.5" ry="4.5" fill="#F5A8B8" opacity=".55"/>
+
+    <!-- flower behind left ear, like the inspo -->
+    <g transform="translate(80,56)">
+    <g id="flower">
+      <g fill="#FFF7E9" stroke="#F1E0C4" stroke-width=".8">
+        <ellipse cx="0" cy="-10" rx="6" ry="9.5"/>
+        <ellipse cx="0" cy="-10" rx="6" ry="9.5" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-10" rx="6" ry="9.5" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-10" rx="6" ry="9.5" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-10" rx="6" ry="9.5" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-10" rx="6" ry="9.5" transform="rotate(300)"/>
+      </g>
+      <circle cx="0" cy="0" r="5.2" fill="#F6C75E"/>
+    </g>
+    </g>
+
+    <!-- little heart above her head (final page) -->
+    <g transform="translate(110,13)"><path id="heartAbove" d="M0 6.5 C -1.8 4.7 -9 -0.5 -9 -5.2 C -9 -8.3 -6.7 -10.2 -4.1 -10.2 C -2.4 -10.2 -0.8 -9.1 0 -7.6 C 0.8 -9.1 2.4 -10.2 4.1 -10.2 C 6.7 -10.2 9 -8.3 9 -5.2 C 9 -0.5 1.8 4.7 0 6.5 Z" fill="#F58FB0"/></g>
+  </g>
+</svg>
+</div>
+
+<!-- ============ PAGES ============ -->
+<main id="app">
+
+  <!-- 1 · landing -->
+  <section class="page active" id="p-landing">
+    <div class="eyebrow pop" style="--d:.05s">psst… 🦒</div>
+    <h1 class="pop" style="--d:.15s">Hiii Mokshiee</h1>
+    <p class="sub pop" style="--d:.3s">i made you a little something…</p>
+    <div class="pop" style="--d:.45s">
+      <button class="btn wiggle" data-go="p-sorry">open it 💌</button>
+    </div>
+  </section>
+
+  <!-- 2 · apology -->
+  <section class="page" id="p-sorry">
+    <h1 class="pop" style="--d:.05s">I'm sorry 🤍</h1>
+    <p class="sub pop" style="--d:.2s">Mokshiee… if anything i said today hurt you, i'm really sorry. i never, ever want to be the reason you're upset. you matter way too much to me. 🥺</p>
+    <div class="pop" style="--d:.35s">
+      <button class="btn" data-go="p-forgive">continue →</button>
+    </div>
+  </section>
+
+  <!-- 3 · the trap -->
+  <section class="page" id="p-forgive">
+    <div class="eyebrow pop" style="--d:.05s">important question</div>
+    <h1 class="pop" style="--d:.15s">So… do you forgive me? 🥺</h1>
+    <div class="btn-row pop" style="--d:.3s">
+      <button class="btn pulse" id="yesBtn">YES 💖</button>
+      <button class="btn ghost" id="noBtn">no</button>
+    </div>
+    <p class="tiny-note pop" style="--d:.45s">(choose wisely)</p>
+  </section>
+
+  <!-- 4 · celebration -->
+  <section class="page" id="p-yay">
+    <h1 class="pop" style="--d:.05s; font-size:clamp(2.4rem,11vw,3.6rem)">YAYYY!!! 🎉</h1>
+    <p class="hand pop" style="--d:.2s; font-size:clamp(2rem,9vw,2.8rem); font-weight:700; transform:rotate(-3deg); margin-bottom:10px;">hehehhehe</p>
+    <p class="sub pop" style="--d:.35s">i knew you couldn't resist me 😌</p>
+    <div class="pop" style="--d:.5s">
+      <button class="btn" data-go="p-loveq">wait — one more question →</button>
+    </div>
+  </section>
+
+  <!-- 5 · rigged question -->
+  <section class="page" id="p-loveq">
+    <div class="eyebrow pop" style="--d:.05s">last one, promise</div>
+    <h1 class="pop" style="--d:.15s">Do you know that I love you like… SO much?</h1>
+    <div class="btn-row pop" style="--d:.3s">
+      <button class="btn lq">yes 🥰</button>
+      <button class="btn lq">obviously 😌</button>
+    </div>
+  </section>
+
+  <!-- 6 · most perf boyf -->
+  <section class="page short-g" id="p-reasons">
+    <div class="eyebrow pop" style="--d:.05s">and here's exactly why</div>
+    <h1 class="pop" style="--d:.15s">You're my most perf boyf 👑</h1>
+    <div class="card pop" style="--d:.3s" id="rCard">
+      <svg class="card-flower" viewBox="-14 -14 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="#FFF7E9" stroke="#EDD3AE" stroke-width=".9">
+          <ellipse cx="0" cy="-7" rx="4" ry="6.5"/>
+          <ellipse cx="0" cy="-7" rx="4" ry="6.5" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-7" rx="4" ry="6.5" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-7" rx="4" ry="6.5" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-7" rx="4" ry="6.5" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-7" rx="4" ry="6.5" transform="rotate(300)"/>
+        </g>
+        <circle cx="0" cy="0" r="3.6" fill="#F6C75E"/>
+      </svg>
+      <p id="rText"></p>
+    </div>
+    <div class="pop" style="--d:.45s">
+      <button class="btn" id="nextReason">and also… →</button>
+    </div>
+  </section>
+
+  <!-- 7 · final -->
+  <section class="page short-g" id="p-final">
+    <h1 class="pop" style="--d:.1s; font-size:clamp(2.3rem,10.5vw,3.5rem); margin-top:12vh;">I love you<br>sooooo much 💗</h1>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+<div id="confetti"></div>
+
+<script>
+/* ============================================================
+   💗 CONFIG — Jaanu, edit anything here!
+   ============================================================ */
+const NO_TEXTS = [
+  "no",
+  "wait, really? 🥺",
+  "are you SURE?? 😢",
+  "i'll literally cry 😭",
+  "fine… YES 💖"          // the no button gives up
+];
+
+const REASONS = [
+  { t:"your hugs are the best part of my day, of my week, of everything." },
+  { t:"you are the calm to my storm… the violent, anxious storm hehehe" },
+  { t:"you're SO patient with me. even when i'm a lot." }
+];
+
+const HEART_EMOJIS = ["💗","💖","🌸","✨","🤍","🦒"];
+const PASTELS = ["#F58FB0","#F8C7D8","#F7D9BE","#F6C75E","#B7E3D0","#FFFDF6"];
+
+/* ============================================================
+   state + helpers
+   ============================================================ */
+let noCount = 0;
+let reasonIdx = 0;
+let busy = false;
+const $ = s => document.querySelector(s);
+
+function goPage(id){
+  if (busy) return;
+  busy = true;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  target.scrollTop = 0;
+  document.body.dataset.page = id;
+  setTimeout(()=> busy = false, 600);
+
+  if (id === 'p-loveq'){
+    document.body.classList.remove('g-party');
+  }
+  if (id === 'p-reasons'){
+    document.body.classList.remove('g-party');
+    renderReason(0);
+  }
+  if (id === 'p-final'){
+    confettiBurst(60);
+  }
+}
+
+document.querySelectorAll('[data-go]').forEach(btn=>{
+  btn.addEventListener('click', ()=> goPage(btn.dataset.go));
+});
+
+/* ============================================================
+   the trap — growing YES + shape-shifting NO
+   ============================================================ */
+const yesBtn = $('#yesBtn');
+const noBtn  = $('#noBtn');
+const yesBaseWidth = () => yesBtn.offsetWidth || 140;
+
+function setSad(level){
+  document.body.classList.remove('g-sad-1','g-sad-2','g-sad-3');
+  if (level > 0) document.body.classList.add('g-sad-' + Math.min(level,3));
+}
+
+noBtn.addEventListener('click', ()=>{
+  if (noBtn.classList.contains('became-yes')){ acceptYes(); return; }
+
+  noCount++;
+  if (navigator.vibrate) navigator.vibrate(35);
+
+  // shape-shift the no button
+  const txt = NO_TEXTS[Math.min(noCount, NO_TEXTS.length - 1)];
+  noBtn.textContent = txt;
+  noBtn.classList.remove('shake'); void noBtn.offsetWidth; noBtn.classList.add('shake');
+
+  // grow the yes button (capped so it stays on screen)
+  const cap = (window.innerWidth * 0.92) / yesBaseWidth();
+  const scale = Math.min(Math.pow(1.42, noCount), cap);
+  yesBtn.style.setProperty('--yesScale', scale.toFixed(2));
+
+  // giraffe gets sadder
+  setSad(noCount);
+
+  // final form: no becomes a second yes
+  if (noCount >= NO_TEXTS.length - 1){
+    noBtn.classList.add('became-yes');
+  }
+});
+
+function acceptYes(){
+  if (busy) return;
+  setSad(0);
+  document.body.classList.add('g-party');
+  confettiBurst(90);
+  heartBurst(window.innerWidth/2, window.innerHeight*0.42, 16);
+  setTimeout(()=> goPage('p-yay'), 350);
+}
+yesBtn.addEventListener('click', acceptYes);
+
+/* ============================================================
+   rigged question
+   ============================================================ */
+document.querySelectorAll('.lq').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const r = btn.getBoundingClientRect();
+    heartBurst(r.left + r.width/2, r.top, 10);
+    showToast('correct!! 💯');
+    setTimeout(()=> goPage('p-reasons'), 850);
+  });
+});
+
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 1400);
+}
+
+/* ============================================================
+   reason cards
+   ============================================================ */
+function renderReason(i){
+  reasonIdx = i;
+  const card = $('#rCard');
+  $('#rText').textContent = REASONS[i].t;
+  card.style.setProperty('--tilt', (i % 2 === 0 ? -1.5 : 1.5) + 'deg');
+  card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+  $('#nextReason').textContent = (i === REASONS.length - 1) ? 'okay, one last thing… 💌' : 'and also… →';
+}
+
+$('#nextReason').addEventListener('click', ()=>{
+  if (reasonIdx < REASONS.length - 1){
+    renderReason(reasonIdx + 1);
+  } else {
+    goPage('p-final');
+  }
+});
+
+/* ============================================================
+   particles — confetti, heart bursts, tap hearts, floaties
+   ============================================================ */
+const confettiLayer = $('#confetti');
+
+function confettiBurst(n = 70){
+  for (let i = 0; i < n; i++){
+    const useEmoji = Math.random() < 0.45;
+    const el = document.createElement(useEmoji ? 'span' : 'div');
+    const dur = 2.6 + Math.random() * 2.4;
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random() * .5) + 's';
+    el.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    if (useEmoji){
+      el.className = 'confetto';
+      el.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+      el.style.fontSize = (13 + Math.random() * 12) + 'px';
+    } else {
+      el.className = 'chip';
+      el.style.width = (7 + Math.random() * 7) + 'px';
+      el.style.height = (9 + Math.random() * 8) + 'px';
+      el.style.background = PASTELS[Math.floor(Math.random() * PASTELS.length)];
+    }
+    confettiLayer.appendChild(el);
+    setTimeout(()=> el.remove(), (dur + .6) * 1000);
+  }
+}
+
+function heartBurst(x, y, n = 12){
+  for (let i = 0; i < n; i++){
+    const el = document.createElement('span');
+    el.className = 'burst-heart';
+    el.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.fontSize = (14 + Math.random() * 10) + 'px';
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random() * 90;
+    el.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    el.style.setProperty('--dy', Math.sin(ang) * dist - 40 + 'px');
+    el.style.setProperty('--r', (Math.random() * 180 - 90) + 'deg');
+    confettiLayer.appendChild(el);
+    setTimeout(()=> el.remove(), 1100);
+  }
+}
+
+/* little heart wherever he taps */
+document.addEventListener('pointerdown', (e)=>{
+  const el = document.createElement('span');
+  el.className = 'tap-heart';
+  el.textContent = '💗';
+  el.style.left = e.clientX + 'px';
+  el.style.top = e.clientY + 'px';
+  el.style.fontSize = (16 + Math.random() * 8) + 'px';
+  confettiLayer.appendChild(el);
+  setTimeout(()=> el.remove(), 1050);
+});
+
+/* ambient floating hearts in the background */
+setInterval(()=>{
+  const layer = $('#floaties');
+  if (layer.children.length > 12) return;
+  const el = document.createElement('span');
+  el.className = 'floaty';
+  el.textContent = Math.random() < .5 ? '🤍' : (Math.random() < .5 ? '💗' : '🌸');
+  el.style.left = Math.random() * 96 + 'vw';
+  el.style.fontSize = (14 + Math.random() * 14) + 'px';
+  const dur = 7 + Math.random() * 5;
+  el.style.animationDuration = dur + 's';
+  layer.appendChild(el);
+  setTimeout(()=> el.remove(), dur * 1000);
+}, 1500);
+</script>
+</body>
+</html>
